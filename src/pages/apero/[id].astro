@@ -12,6 +12,7 @@ import Preise from '../../components/Preise.astro';
 import Schritte from '../../components/Schritte.astro';
 import Klappfragen from '../../components/Klappfragen.astro';
 import Anlaesse from '../../components/Anlaesse.astro';
+import { suchtexte, gueltigeFrist } from '../../inhalt/anlass.js';
 
 export async function getStaticPaths() {
   const alle = await getCollection('anlaesse');
@@ -27,6 +28,8 @@ const kreationen = a.kreationen.map((id) => {
   if (!treffer) throw new Error(`Anlass ${anlass.id} nennt eine unbekannte Kreation: ${id}`);
   return treffer;
 });
+const { seitentitel, beschreibung } = suchtexte(anlass, alleKreationen);
+const frist = gueltigeFrist(anlass);
 const karten = await Promise.all(kreationen.map(async (k) => ({ id: k.id, k: k.data, Content: (await render(k)).Content })));
 const ablauf = (await getEntry('texte', 'ablauf')).data;
 const info = (await getEntry('seiten', 'info')).data;
@@ -49,12 +52,13 @@ const preise = kreationen.flatMap((k) => (k.data.art === 'kreation' ? k.data.gro
 const angebot = {
   '@type': 'Service',
   '@id': `${adresse}#angebot`,
-  name: a.seitentitel,
-  description: a.beschreibung,
+  name: seitentitel,
+  description: beschreibung,
   serviceType: 'Apéroplatten',
   image: new URL(a.bild.src, Astro.site).href,
   provider: { '@id': `${anfang}#betrieb` },
   audience: { '@type': 'Audience', audienceType: a.art === 'firma' ? 'Firmen' : 'Privatpersonen' },
+  ...(a.ort ? { areaServed: { '@type': 'Place', name: a.ort, containedInPlace: { '@type': 'State', name: 'Aargau' } } } : {}),
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'CHF',
@@ -71,9 +75,10 @@ const fragen = {
 };
 ---
 
-<Seite titel={a.seitentitel} beschreibung={a.beschreibung} pfad={krumen} daten={[angebot, fragen]} anlass={a.ort ? undefined : a.kurz}>
+<Seite titel={seitentitel} beschreibung={beschreibung} pfad={krumen} daten={[angebot, fragen]} anlass={a.ort ? undefined : a.kurz}>
   <Titelblatt krumen={krumen} etikett={a.etikett} titel={a.titel} bild>
     <p class="gross">{a.lead}</p>
+    {frist && <p class="frist">{frist}</p>}
     <a class="knopf" href="#anfrage">{a.knopf}</a>
     <div class="bild" slot="bild">
       <Picture src={a.bild} alt={a.bildAlt} formats={['avif', 'webp']} widths={[520, 760]} sizes="(max-width: 560px) 90vw, 520px" loading="eager" fetchpriority="high" />
@@ -146,6 +151,21 @@ const fragen = {
 </Seite>
 
 <style>
+  /* Saisonale Frist: über dem Knopf, damit niemand sie übersieht. */
+  .frist {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 12px 18px;
+    background: var(--az-fig);
+    color: var(--az-paper);
+    font: 500 var(--fs-text) / 1.35 var(--az-font-body);
+    border-radius: var(--az-radius-small);
+    max-width: 28em;
+  }
+  .frist + :global(.knopf) {
+    display: table;
+    margin-top: 18px;
+  }
   .moment {
     padding: 0 var(--rand) clamp(70px, 9vw, 130px);
   }

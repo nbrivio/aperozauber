@@ -6,7 +6,7 @@ Grundsatz: Name, Adresse, Telefon und Website sind überall identisch (Impressum
 - Name: Sibylle's Apérozauber
 - Adresse: Anglikerstrasse 46, 5612 Villmergen
 - Telefon: +41 79 760 42 52
-- Website: https://www.aperozauber.ch
+- Website: https://www.aperozauber.ch/
 - Bestell- oder Terminlink: https://www.aperozauber.ch/angebot/?utm_source=google&utm_medium=organic&utm_campaign=profil
 - Öffnungszeiten: keine Ladenzeiten eintragen, das Geschäft arbeitet nach Vereinbarung. Attribut «Termin erforderlich» setzen.
 - Servicegebiet (Vorschlag, anpassen): Villmergen, Wohlen, Sarmenstorf, Dottikon, Hägglingen, Bremgarten, Muri, Boswil, Lenzburg. Die Adresse bleibt sichtbar, weil die Abholung dort stattfindet.

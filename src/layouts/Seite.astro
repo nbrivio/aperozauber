@@ -19,7 +19,10 @@ if (beschreibung.length > 160) {
   throw new Error(`Beschreibung zu lang (${beschreibung.length} Zeichen): ${Astro.url.pathname}`);
 }
 
-const seitentitel = start ? titel : `${titel} | ${betrieb.name}`;
+// Google schneidet Titel ab etwa 60 Zeichen ab. Die Marke steht deshalb nur, wo sie Platz hat,
+// sonst in Kurzform. Die Suchbegriffe vorne gehen vor, der Name der Website steht in Google ohnehin darüber.
+const mitMarke = [`${titel} | ${betrieb.name}`, `${titel} | Apérozauber`].find((t) => t.length <= 62);
+const seitentitel = start ? titel : (mitMarke ?? titel);
 const adresse = new URL(Astro.url.pathname, Astro.site).href;
 const anfang = new URL(pfad('/'), Astro.site).href;
 const vorschau = new URL(pfad('/vorschau.jpg'), Astro.site).href;

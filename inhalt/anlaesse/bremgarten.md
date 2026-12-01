@@ -10,7 +10,7 @@ knopf: "Apéro für Bremgarten anfragen"
 bild: ../../src/assets/bilder/festtisch-weiss.webp
 bildAlt: "Apéroplatte auf einem weiss gedeckten Tisch mit Zopf, Gemüse, Dip und rosa Blumen"
 art: privat
-reihenfolge: 10
+reihenfolge: 12
 kreationen: [bergzauber, antipastizauber, fruechtezauber]
 abnehmen:
   - titel: "Kein Weg in die Stadt"

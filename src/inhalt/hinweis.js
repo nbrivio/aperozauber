@@ -20,7 +20,7 @@ const schema = z
 const hinweis = schema.parse(roh);
 
 /** Heutiges Datum in der Schweiz als JJJJ-MM-TT. */
-function heute() {
+export function heute() {
   return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich' }).format(new Date());
 }
 

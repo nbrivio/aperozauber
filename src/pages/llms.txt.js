@@ -3,6 +3,7 @@ import { getCollection, getEntry } from 'astro:content';
 import { betrieb } from '../inhalt/betrieb.js';
 import { pfad } from '../inhalt/pfad.js';
 import { preiszeile } from '../inhalt/preis.js';
+import { suchtexte } from '../inhalt/anlass.js';
 
 export async function GET({ site }) {
   const voll = (ziel) => new URL(pfad(ziel), site).href;
@@ -51,7 +52,7 @@ export async function GET({ site }) {
     '',
     '## Nach Anlass',
     '',
-    ...anlaesse.map((a) => `- [${a.data.seitentitel}](${voll(`/apero/${a.id}/`)}): ${a.data.lead}`),
+    ...anlaesse.map((a) => `- [${suchtexte(a, kreationen).seitentitel}](${voll(`/apero/${a.id}/`)}): ${a.data.lead}`),
     '',
   ];
   return new Response(zeilen.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

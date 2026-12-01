@@ -128,3 +128,11 @@ Die Search Console meldete `/apero/teamanlass/` als «Gefunden, zurzeit nicht in
 - **Sitemap:** jede Adresse mit `lastmod`, aus dem Git-Datum der Dateien, die den Inhalt der Seite tragen. Kopf, Fuss und Stile zählen nicht.
 - **`/home`:** GitHub Pages kann keine 301 senden. Die Weiterleitungsseite trägt deshalb kein `noindex` mehr. Eine sofortige Weiterleitung per Meta-Angabe wertet Google als dauerhaft, die Adresse erscheint dann als «Seite mit Weiterleitung» und gibt ihre Wirkung an die Startseite weiter.
 - **Seiten-Gate:** prüft jetzt das Gegenteil von vorher: Jede Themenseite muss von der Startseite aus verlinkt sein und in der Sitemap ein Änderungsdatum tragen.
+
+## Ortsseiten und Saison (2.12.2026)
+
+- **Ortsseiten:** Freiamt, Wohlen, Bremgarten, Muri und Lenzburg unter `/apero/<ort>/`, je mit eigenem Bild, eigenem Bezug zum Ort und eigenen Fragen. Strukturierte Daten nennen den Ort als Liefergebiet. Im Fuss stehen sie unter «Region».
+- **Suchtitel:** Themenseiten tragen Verb, Preis und Region, etwa «Abschiedsapéro bestellen: Apéroplatten ab CHF 70, Aargau». `{ab}` im Seitentitel und in der Beschreibung wird beim Bau durch den tiefsten Plattenpreis der passenden Kreationen ersetzt, damit der Preis nie veraltet.
+- **Marke im Titel:** nur, wo sie unter 62 Zeichen Platz hat, sonst in Kurzform «Apérozauber» oder gar nicht. Die Suchbegriffe vorne gehen vor.
+- **Saisonale Frist:** Eine Themenseite kann eine Frist tragen (`frist` mit Text, von, bis). Sie steht gut sichtbar über dem Knopf und verschwindet nach «bis» von selbst. Aktuell auf Weihnachten, Weihnachtsapéro für Firmen und Neujahrsapéro.
+- **Alt-Texte:** Die kleinen runden Bilder im Bestellfenster, das Siegel im Kopf und das Instagram-Zeichen tragen bewusst ein leeres Alt. Der Name steht jeweils direkt daneben oder im Link, ein Alt-Text würde ihn Vorleseprogrammen doppelt vorlesen. Die grossen Bilder derselben Kreationen tragen ihre Alt-Texte auf den Kreationsseiten.

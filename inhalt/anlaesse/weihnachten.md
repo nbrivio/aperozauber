@@ -1,11 +1,15 @@
 ---
 titel: "Apéro zu Weihnachten. *Ohne Küchenstress*"
 etikett: "Für die Festtage zu Hause"
-seitentitel: "Weihnachtsapéro: Apéroplatten für die Festtage"
-beschreibung: "Apéroplatten für Weihnachten und die Festtage zu Hause, von Hand gestaltet in Villmergen. Bestellfristen stehen oben auf der Seite."
+seitentitel: "Weihnachtsapéro bestellen: Apéroplatten ab {ab}, Aargau"
+beschreibung: "Weihnachtsapéro für die Festtage bestellen: Apéroplatten ab {ab}, von Hand gestaltet in Villmergen AG. Abholung oder Lieferung bis 23. Dezember."
 lead: "An den Festtagen hast du genug zu tun. Den Apéro übernehme ich, damit du beim Anstossen dabei bist."
 kurz: "Weihnachten"
 knopf: "Weihnachtsapéro anfragen"
+frist:
+  text: "Weihnachtsapéros bis 23. Dezember. Vom 24. bis 27. Dezember mache ich Ferien."
+  von: "2026-11-19"
+  bis: "2026-12-23"
 bild: ../../src/assets/bilder/schnee-rosen.webp
 bildAlt: "Apéroplatte vor verschneitem Boden mit Trauben, Mandeln, Salami, Käse und rosa Rosen"
 art: privat
@@ -25,7 +29,7 @@ bilder:
     bildAlt: "Dicht belegte Platte mit Käse, Trockenfleisch, Feigen, Trauben, getrockneten Aprikosen und einem Käsemesser"
 fragen:
   - frage: "Bis wann muss ich für Weihnachten anfragen?"
-    antwort: "Die Fristen für die Festtage und meine Ferien stehen jeweils im Hinweis ganz oben auf der Seite, sobald sie feststehen. Steht dort nichts, frag einfach mit deinem Datum an."
+    antwort: "Den letzten Weihnachtsapéro gibt es am 23. Dezember, vom 24. bis 27. Dezember mache ich Ferien. Die Tage vor Weihnachten sind schnell vergeben, frag deshalb früh mit deinem Datum an."
   - frage: "Kann ich den Apéro am Vortag abholen?"
     antwort: "Die Platten bereite ich frisch auf den Tag vor. Den Abholtermin legen wir zusammen fest. Nach der Abholung müssen die Platten gekühlt bleiben."
   - frage: "Wie viele Platten brauchen wir?"

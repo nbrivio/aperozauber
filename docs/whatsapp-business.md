@@ -11,7 +11,7 @@ Es gilt +41 79 760 42 52, wie im Impressum. Eine Nummer gehört entweder zu What
 - Beschreibung (168 Zeichen, Limit 256): Handgemachte Apéroplatten aus Villmergen für private Anlässe und Firmen. Schreib mir Datum und Gästezahl, ich melde mich persönlich mit einer Rückfrage und dem Angebot.
 - Adresse: Anglikerstrasse 46, 5612 Villmergen
 - E-Mail: anfrage@aperozauber.ch
-- Website: https://www.aperozauber.ch
+- Website: https://www.aperozauber.ch/
 - Instagram: https://www.instagram.com/aperozauber/
 - Geschäftszeiten: Montag bis Sonntag 08:00 bis 21:00 (passt zum Zeitfenster der Bestätigungsmail)
 

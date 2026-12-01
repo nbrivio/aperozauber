@@ -134,6 +134,7 @@ const anlaesse = defineCollection({
   schema: ({ image }) => z.object({
     titel: z.string().min(1),
     etikett: z.string().min(1),
+    // In Seitentitel und Beschreibung wird {ab} beim Bau durch den tiefsten Preis der passenden Kreationen ersetzt, etwa «CHF 70».
     seitentitel: z.string().min(1),
     beschreibung: z.string().min(50).max(160),
     lead: z.string().min(1),
@@ -143,6 +144,14 @@ const anlaesse = defineCollection({
     kurz: z.string().min(1),
     // Nur bei Ortsseiten: der Ort. Dann ist die Seite kein Anlass und füllt das Formular nicht vor.
     ort: z.string().min(1).optional(),
+    // Saisonale Frist, gross im Kopf der Seite, nur zwischen «von» und «bis» (der tägliche Neubau hält das aktuell).
+    frist: z
+      .object({
+        text: z.string().min(1).max(90),
+        von: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Datum als JJJJ-MM-TT'),
+        bis: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Datum als JJJJ-MM-TT'),
+      })
+      .optional(),
     // Beschriftung des Knopfs, auf den Anlass bezogen.
     knopf: z.string().min(1),
     // Drei Dinge, die Sibylle der Person abnimmt, die den Apéro organisiert.
