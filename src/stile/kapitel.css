@@ -1586,6 +1586,17 @@
       grid-column: 7 / -1;
     }
   }
+  /* Der Abschnitt zieht seine Linie schon über dem Titel. Listen darin beginnen deshalb ohne eigene
+     Linie, sonst stehen zwei Striche untereinander, und ihr erster Eintrag steht auf Höhe des Titels. */
+  .abschnitt__inhalt > .schritte > li:first-child,
+  .abschnitt__inhalt > .klappen > details:first-child,
+  .abschnitt__inhalt.verweise > li:first-child a {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .abschnitt__inhalt > .klappen > details:first-child summary {
+    padding-top: 0;
+  }
   .prosa {
     max-width: 62ch;
   }
