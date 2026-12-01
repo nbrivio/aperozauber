@@ -7,6 +7,7 @@ import Galerie from '../components/Galerie.astro';
 import Firmenwand from '../components/Firmenwand.astro';
 import Preise from '../components/Preise.astro';
 import Schritte from '../components/Schritte.astro';
+import Anlaesse from '../components/Anlaesse.astro';
 import { pfad } from '../inhalt/pfad.js';
 
 // Für Firmen: Die Bilder überzeugen, der Text sagt nur das Nötige.
@@ -14,6 +15,7 @@ const s = (await getEntry('seiten', 'firmenapero')).data;
 const ablauf = (await getEntry('texte', 'ablauf')).data;
 const platten = (await getCollection('kreationen')).filter((k) => k.data.art === 'kreation').sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
 const karten = await Promise.all(platten.map(async (k) => ({ id: k.id, k: k.data, Content: (await render(k)).Content })));
+const firmenanlaesse = (await getCollection('anlaesse')).filter((a) => a.data.art === 'firma' && !a.data.ort).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
 const krumen = [['Firmenapéro', '/firmenapero/']];
 ---
 
@@ -73,6 +75,8 @@ const krumen = [['Firmenapéro', '/firmenapero/']];
     <h2 class="verborgen" id="firma-wand">Firmen, die bei mir bestellen</h2>
     <Firmenwand />
   </section>
+
+  <Anlaesse anlaesse={firmenanlaesse} titel="Für jeden Firmenanlass" id="firma-anlaesse" />
 
   <section class="abschnitt" aria-labelledby="firma-ablauf">
     <div class="innen">

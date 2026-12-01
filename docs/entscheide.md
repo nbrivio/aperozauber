@@ -25,7 +25,7 @@ Stand: 13. November 2026. Grundlage sind die Brand Guidelines 1.0 und der Umsetz
 - **Kopf:** Die Navigation führt zu den Unterseiten: Kreationen, Für Firmen, Sibylle, Gut zu wissen, Instagram.
 - **Strukturierte Daten:** lokales Unternehmen mit Adresse und Telefon, Produkt mit Preisspanne je Kreation, Pfad je Unterseite, Fragen und Antworten auf `/info/`. Eine Bewertung steht bewusst nicht drin: Eigene Sterne im Markup sind für lokale Unternehmen nicht zulässig.
 - **`llms.txt`:** wird aus denselben Inhaltsdateien gebaut wie die Seiten.
-- **Themenseiten je Anlass** unter `/apero/`: Geburtstag, Familienfest und Taufe, Abend mit Freunden, Weihnachten, Teamanlass, Kundenevent. Jede steht für sich (Entscheid 13.11.2026): Keine Seite verweist auf sie, sie verweisen nicht aufeinander, eine Übersicht `/apero/` gibt es nicht. Gefunden werden sie über die Suche, deshalb stehen sie in der Sitemap und in `llms.txt`. Jede Seite trägt alles selbst: eigenes Bild, eigener Text, passende Kreationen mit Preisen, Mengen, Abholung, Lieferung und Bezahlung, eigene Fragen, Ablauf und Anfrage. Dazu strukturierte Daten für das Angebot und die Fragen. Das Seiten-Gate prüft, dass kein Verweis auf eine Themenseite entsteht.
+- **Themenseiten je Anlass** unter `/apero/`: Geburtstag, Familienfest und Taufe, Abend mit Freunden, Weihnachten, Teamanlass, Kundenevent. Jede steht für sich (Entscheid 13.11.2026): Eine Übersicht `/apero/` gibt es nicht. Gefunden werden sie über die Suche (Verlinkung seit 1.12.2026, siehe unten), deshalb stehen sie in der Sitemap und in `llms.txt`. Jede Seite trägt alles selbst: eigenes Bild, eigener Text, passende Kreationen mit Preisen, Mengen, Abholung, Lieferung und Bezahlung, eigene Fragen, Ablauf und Anfrage. Dazu strukturierte Daten für das Angebot und die Fragen.
 - **Entscheide vom 13.11.2026:** Barzahlung ist möglich. Geschenkboxen gibt es nicht, sie sind aus den AGB gestrichen. Die Altersangabe auf «Über mich» ist entfernt. Das Terrassenbild bleibt.
 
 ## Abweichungen vom Prototyp
@@ -116,3 +116,15 @@ Aus 72 neuen Fotos sind 42 eingebaut, jedes mit Alt-Text. Die Originale liegen i
 - **Über mich:** unter dem Text sechs Bilder von Platten und Broten mit Verweis auf alle Kreationen, für alle, die direkt auf dieser Seite landen.
 - **Rundes Porträt:** wieder das frühere Bild im Gegenlicht. Im Terrassenbild ist das Gesicht für einen runden Ausschnitt zu klein.
 - 16.11.2026: Allergenliste je Kreation nicht nötig (Entscheid Nicolas). Die AGB (Punkt 8) nennen die möglichen Allergene, die Info-Seite sagt «auf Anfrage». Alle Kreationen bestätigt, Prüfregel entfernt.
+
+## Indexierung der Themenseiten (1.12.2026)
+
+Die Search Console meldete `/apero/teamanlass/` als «Gefunden, zurzeit nicht indexiert»: Google kannte die Seite nur aus der Sitemap und hat sie nicht gecrawlt. Der Entscheid vom 13.11.2026 (Themenseiten nirgends verlinkt) ist deshalb angepasst:
+
+- **Fuss jeder Seite:** Zeile «Apéro für jeden Anlass» mit allen Themenseiten, gruppiert nach Privat, Firmen und Region.
+- **`/firmenapero/`:** Bildkacheln «Für jeden Firmenanlass» mit den fünf Firmenanlässen.
+- **Themenseiten:** unten «Weitere Anlässe» als Bildkacheln, gleiche Art (privat oder Firma). Die Ortsseite zeigt alle Anlässe.
+- **Startseite:** kein eigener Block, die Verbindung läuft über den Fuss.
+- **Sitemap:** jede Adresse mit `lastmod`, aus dem Git-Datum der Dateien, die den Inhalt der Seite tragen. Kopf, Fuss und Stile zählen nicht.
+- **`/home`:** GitHub Pages kann keine 301 senden. Die Weiterleitungsseite trägt deshalb kein `noindex` mehr. Eine sofortige Weiterleitung per Meta-Angabe wertet Google als dauerhaft, die Adresse erscheint dann als «Seite mit Weiterleitung» und gibt ihre Wirkung an die Startseite weiter.
+- **Seiten-Gate:** prüft jetzt das Gegenteil von vorher: Jede Themenseite muss von der Startseite aus verlinkt sein und in der Sitemap ein Änderungsdatum tragen.

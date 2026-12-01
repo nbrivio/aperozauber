@@ -3,9 +3,18 @@ import Siegel from './Siegel.astro';
 import { getCollection } from 'astro:content';
 import { betrieb } from '../inhalt/betrieb.js';
 import { pfad } from '../inhalt/pfad.js';
+import { anlassname } from '../inhalt/anlassname.js';
 
 const start = pfad('/');
 const recht = (await getCollection('recht')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
+
+// Jede Themenseite ist von jeder Seite aus erreichbar, damit Google sie crawlt (Entscheid 1.12.2026).
+const anlaesse = (await getCollection('anlaesse')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
+const gruppen = [
+  ['Privat', anlaesse.filter((a) => a.data.art === 'privat' && !a.data.ort)],
+  ['Firmen', anlaesse.filter((a) => a.data.art === 'firma' && !a.data.ort)],
+  ['Region', anlaesse.filter((a) => a.data.ort)],
+].filter(([, liste]) => liste.length > 0);
 ---
 
 <footer class="dunkel">
@@ -21,6 +30,18 @@ const recht = (await getCollection('recht')).sort((a, b) => a.data.reihenfolge -
     </div>
     <nav aria-label="Rechtliches">
       {recht.map((r) => <a href={`${start}impressum/#${r.id}`}>{r.data.kurz ?? r.data.titel}</a>)}
+    </nav>
+    <nav class="fuss__anlaesse" aria-label="Apéro für jeden Anlass">
+      {
+        gruppen.map(([titel, liste]) => (
+          <div>
+            <span class="fuss__gruppe">{titel}</span>
+            <ul>
+              {liste.map((a) => <li><a href={pfad(`/apero/${a.id}/`)}>{anlassname(a)}</a></li>)}
+            </ul>
+          </div>
+        ))
+      }
     </nav>
   </div>
 </footer>
@@ -66,6 +87,36 @@ const recht = (await getCollection('recht')).sort((a, b) => a.data.reihenfolge -
   nav a {
     min-height: 44px;
   }
+  .fuss__anlaesse {
+    flex-basis: 100%;
+    display: grid;
+    gap: 6px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--az-linie-hell);
+  }
+  .fuss__anlaesse div {
+    display: grid;
+    gap: 0 18px;
+  }
+  .fuss__gruppe {
+    font: 500 var(--fs-etikett) / 1.4 var(--az-font-body);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    padding-top: 6px;
+  }
+  .fuss__anlaesse ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fuss__anlaesse a {
+    min-height: 32px;
+  }
   @media (min-width: 900px) {
     .innen {
       display: grid;
@@ -83,6 +134,15 @@ const recht = (await getCollection('recht')).sort((a, b) => a.data.reihenfolge -
     nav {
       grid-column: 9 / -1;
       justify-content: flex-end;
+    }
+    .fuss__anlaesse {
+      grid-column: 1 / -1;
+      justify-content: stretch;
+      margin-top: 28px;
+    }
+    .fuss__anlaesse div {
+      grid-template-columns: 7rem 1fr;
+      align-items: baseline;
     }
   }
 </style>

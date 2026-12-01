@@ -1,7 +1,8 @@
 ---
 // Themenseite für einen Anlass. Sie steht für sich: Text, Kreationen mit Preisen,
 // Abholung und Bezahlung, Fragen, Ablauf und Anfrage stehen alle auf dieser einen Seite.
-// Keine andere Seite verweist hierher, und die Themenseiten verweisen nicht aufeinander.
+// Gefunden wird sie über die Suche. Damit Google sie crawlt, verweisen der Fuss jeder Seite,
+// /firmenapero/ (Firmenanlässe) und die verwandten Themenseiten hierher (Entscheid 1.12.2026).
 import { getCollection, getEntry, render } from 'astro:content';
 import { Picture } from 'astro:assets';
 import Seite from '../../layouts/Seite.astro';
@@ -10,6 +11,7 @@ import { pfad } from '../../inhalt/pfad.js';
 import Preise from '../../components/Preise.astro';
 import Schritte from '../../components/Schritte.astro';
 import Klappfragen from '../../components/Klappfragen.astro';
+import Anlaesse from '../../components/Anlaesse.astro';
 
 export async function getStaticPaths() {
   const alle = await getCollection('anlaesse');
@@ -36,6 +38,10 @@ const praktisch = ['Abholung', 'Lieferst', 'bezahlen']
   if (!treffer) throw new Error(`Info-Seite: Frage mit «${wort}» fehlt.`);
   return treffer;
 });
+// Weitere Anlässe: dieselbe Art (privat oder Firma). Eine Ortsseite zeigt alle Anlässe.
+const weitere = (await getCollection('anlaesse'))
+  .filter((x) => x.id !== anlass.id && !x.data.ort && (a.ort || x.data.art === a.art))
+  .sort((x, y) => x.data.reihenfolge - y.data.reihenfolge);
 const krumen = [[a.kurz, `/apero/${anlass.id}/`]];
 const adresse = new URL(pfad(`/apero/${anlass.id}/`), Astro.site).href;
 const anfang = new URL(pfad('/'), Astro.site).href;
@@ -134,6 +140,8 @@ const fragen = {
       </div>
     </div>
   </section>
+
+  {weitere.length > 0 && <Anlaesse anlaesse={weitere} titel="Weitere Anlässe" id="anlass-weitere" />}
 
 </Seite>
 

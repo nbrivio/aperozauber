@@ -1,0 +1,97 @@
+---
+// Bildkacheln zu Themenseiten: auf /firmenapero/ die Firmenanlässe, auf jeder Themenseite die verwandten.
+// Ein Bild und ein Wort je Anlass, kein Text: das Bild verkauft, der Klick führt zur Seite.
+import { Picture } from 'astro:assets';
+import { pfad } from '../inhalt/pfad.js';
+import { anlassname } from '../inhalt/anlassname.js';
+
+const { anlaesse, titel, id } = Astro.props;
+---
+
+<section class="abschnitt abschnitt--anlaesse" aria-labelledby={id}>
+  <div class="innen">
+    <h2 id={id}>{titel}</h2>
+  </div>
+  <ul class="schiene anlaesse">
+    {
+      anlaesse.map((a) => (
+        <li>
+          <a href={pfad(`/apero/${a.id}/`)}>
+            <span class="anlaesse__bild">
+              <Picture src={a.data.bild} alt="" formats={['avif', 'webp']} widths={[260, 520]} sizes="260px" loading="lazy" />
+            </span>
+            <span class="anlaesse__name">{anlassname(a)}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .abschnitt--anlaesse {
+    padding-inline: 0;
+  }
+  .abschnitt--anlaesse .innen {
+    margin: 0 var(--rand) 22px;
+  }
+  @media (min-width: 900px) {
+    .abschnitt--anlaesse h2 {
+      position: static;
+      grid-column: 1 / -1;
+    }
+  }
+  .anlaesse {
+    margin: 0;
+    list-style: none;
+  }
+  .anlaesse li {
+    flex: 0 0 min(62vw, 260px);
+    scroll-snap-align: start;
+  }
+  /* Auf grossen Bildschirmen füllen fünf Kacheln genau die Inhaltsbreite, weitere lassen sich seitlich blättern. */
+  @media (min-width: 900px) {
+    .anlaesse li {
+      flex-basis: calc((min(100vw - 2 * var(--rand), var(--az-content-width)) - 4 * 16px) / 5);
+    }
+  }
+  .anlaesse a {
+    display: grid;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .anlaesse__bild {
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    box-shadow: 0 16px 34px rgb(20 28 23 / 0.18);
+  }
+  .anlaesse__bild :global(picture) {
+    display: contents;
+  }
+  .anlaesse__bild :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--kurve);
+  }
+  .anlaesse__name {
+    font: 400 clamp(24px, 2.2vw, 30px) / 1.05 var(--az-font-display);
+    letter-spacing: var(--ls-titel);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--az-linie);
+    transition: text-decoration-color 0.3s var(--kurve);
+  }
+  @media (hover: hover) {
+    .anlaesse a:hover .anlaesse__bild :global(img) {
+      transform: scale(1.05);
+    }
+    .anlaesse a:hover .anlaesse__name {
+      text-decoration-color: currentColor;
+    }
+  }
+</style>

@@ -1,9 +1,10 @@
 import { defineConfig } from 'astro/config';
 import { createHash } from 'node:crypto';
-import { copyFileSync, readFileSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sitemap from '@astrojs/sitemap';
 import { weiterleitungen } from './src/inhalt/weiterleitungen.js';
+import { stand } from './src/inhalt/stand.js';
 
 // Adresse und Unterpfad kommen aus der Umgebung, damit dieselbe Quelle
 // auf der Testadresse und später auf www.aperozauber.ch läuft. Die bisherige Seite war unter www
@@ -33,6 +34,12 @@ export default defineConfig({
     sitemap({
       // Interne Arbeitsseiten gehören nicht in die Sitemap.
       filter: (seite) => !seite.includes('/grundlagen/'),
+      // Änderungsdatum je Seite, damit Google neue und geänderte Seiten schneller holt.
+      serialize: (eintrag) => {
+        const pfad = new URL(eintrag.url).pathname.slice(base.replace(/\/$/, '').length);
+        const datum = stand(pfad);
+        return datum ? { ...eintrag, lastmod: datum } : eintrag;
+      },
     }),
     {
       // Die bisherige Seite lieferte ihre Sitemap unter /sitemap.xml. Wer sie so eingereicht hat, findet sie weiter dort.
@@ -41,6 +48,25 @@ export default defineConfig({
         'astro:build:done': ({ dir }) => {
           const ordner = fileURLToPath(dir);
           copyFileSync(`${ordner}sitemap-index.xml`, `${ordner}sitemap.xml`);
+        },
+      },
+    },
+    {
+      // GitHub Pages kann keine 301 senden. Eine sofortige Weiterleitung per Meta-Angabe wertet Google
+      // als dauerhafte Weiterleitung, aber nur ohne noindex: sonst steht die alte Adresse als
+      // «durch noindex ausgeschlossen» im Bericht, statt ihre Wirkung an das Ziel weiterzugeben.
+      name: 'weiterleitungen-ohne-noindex',
+      hooks: {
+        'astro:build:done': ({ dir }) => {
+          const ordner = fileURLToPath(dir);
+          for (const von of Object.keys(weiterleitungen)) {
+            const datei = `${ordner}${von.replace(/^\//, '')}/index.html`;
+            const alt = readFileSync(datei, 'utf8');
+            const ziel = alt.match(/content="0;url=([^"]+)"/)[1];
+            const kanon = alt.match(/<link rel="canonical" href="([^"]+)">/)[1];
+            const html = `<!doctype html><html lang="de-CH"><head><meta charset="utf-8"><title>Weiterleitung</title><meta http-equiv="refresh" content="0;url=${ziel}"><link rel="canonical" href="${kanon}"></head><body><a href="${ziel}">Weiter zu Sibylle’s Apérozauber</a></body></html>\n`;
+            writeFileSync(datei, html);
+          }
         },
       },
     },
