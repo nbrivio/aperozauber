@@ -191,6 +191,11 @@
     line-height: 1;
     font-size-adjust: 0.3;
   }
+  /* In Titeln ist die Handschrift grösser gesetzt, wirkt durch font-size-adjust aber kleiner als ihre
+     Schriftgrösse. Bricht sie um, stünden die Zeilen mit Zeilenhöhe 1 zu weit auseinander. */
+  :is(h1, h2) .hand {
+    line-height: 0.78;
+  }
 
   .etikett {
     font: 500 var(--fs-etikett) / 1.4 var(--az-font-body);
