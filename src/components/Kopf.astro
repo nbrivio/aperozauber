@@ -27,7 +27,8 @@ const zeichen = Object.values(import.meta.glob('../assets/marke/instagram.svg', 
       <Siegel class="marke__siegel" breiten={[54, 108, 162]} sizes="54px" alt="" eilig />
       <span class="marke__wort"><b>{vorname}</b> <i>{marke}</i><span class="verborgen">, Startseite</span></span>
     </a>
-    <nav aria-label="Hauptnavigation">
+    <nav aria-label="Hauptnavigation" data-kopf-nav>
+      <span class="linie" aria-hidden="true"></span>
       {punkte.map(([ziel, name]) => <a href={`${start}${ziel}`} aria-current={hier.startsWith(`${start}${ziel}`) ? 'page' : undefined}>{name}</a>)}
       <a class="netz" href={betrieb.instagram} rel="noopener noreferrer" aria-label="Apérozauber auf Instagram">
         {zeichen ? <img src={zeichen} alt="" width="24" height="24" /> : <span aria-hidden="true">@</span>}
@@ -138,6 +139,45 @@ const zeichen = Object.values(import.meta.glob('../assets/marke/instagram.svg', 
   }
   nav a[aria-current] {
     border-color: currentColor;
+  }
+  /* Mit Skript: eine einzige Linie gleitet unter den Punkt, auf den die Maus zeigt,
+     und kehrt danach zur aktuellen Seite zurück. Die einzelnen Unterstriche entfallen dann. */
+  nav {
+    position: relative;
+  }
+  .linie {
+    position: absolute;
+    left: 0;
+    top: var(--linie-y, 0px);
+    width: var(--linie-b, 0px);
+    height: 1px;
+    background: currentColor;
+    transform: translateX(var(--linie-x, 0px));
+    opacity: var(--linie-o, 0);
+    pointer-events: none;
+    transition:
+      transform 0.5s var(--kurve),
+      width 0.5s var(--kurve),
+      opacity 0.3s var(--kurve);
+  }
+  nav[data-gleitet] .linie {
+    display: block;
+  }
+  nav:not([data-gleitet]) .linie {
+    display: none;
+  }
+  nav[data-gleitet] a,
+  nav[data-gleitet] a:hover {
+    border-color: transparent;
+  }
+  /* Beim ersten Setzen ohne Übergang, damit die Linie nicht von links hereinfährt. */
+  nav[data-ruhig] .linie {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .linie {
+      transition: opacity 0.2s;
+    }
   }
   @media (hover: hover) {
     nav a:hover {
