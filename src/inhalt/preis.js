@@ -11,3 +11,9 @@ export const preisJeGroesse = (kreation) => kreation.groessen.map((g) => `${g.gr
 
 /** Beschriftung des Mengenfelds einer Beilage in der Anfrage. */
 export const mengenwort = (kreation) => (kreation.einheit === 'Brot' ? 'Stück' : kreation.einheit);
+
+/** Günstigste Platte über alle Kreationen, etwa { preis: 70, personen: '4 bis 6' }. Für «ab»-Angaben auf der ganzen Website. */
+export function einstieg(kreationen) {
+  const groessen = kreationen.filter((k) => k.data.art === 'kreation').flatMap((k) => k.data.groessen);
+  return groessen.reduce((tiefste, g) => (g.preis < tiefste.preis ? g : tiefste));
+}

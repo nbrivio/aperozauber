@@ -43,7 +43,7 @@ const produkt = {
 };
 ---
 
-<Seite titel={k.art === 'kreation' ? `${k.name}: Apéroplatte für 4 bis 16 Personen` : `${k.name}, selbst gemacht`} beschreibung={beschreibung} pfad={krumen} daten={[produkt]}>
+<Seite titel={k.art === 'kreation' ? `${k.name}: Apéroplatte für 4 bis 16 Personen` : `${k.name}, selbst gemacht`} beschreibung={beschreibung} pfad={krumen} daten={[produkt]} bild={k.bild} bildAlt={k.bildAlt}>
   <Titelblatt krumen={krumen} etikett={k.art === 'kreation' ? 'Kreation' : 'Beilage'} titel={k.name} bild>
     {k.notiz && <span class="notiz">{k.notiz}</span>}
     <div class="gross"><Content /></div>

@@ -11,6 +11,9 @@ import Stimmen from '../components/kapitel/Stimmen.astro';
 import Recht from '../components/kapitel/Recht.astro';
 import { betrieb } from '../inhalt/betrieb.js';
 import { verlangeFreigabe } from '../inhalt/stufe.js';
+import { einstieg } from '../inhalt/preis.js';
+
+const ab = einstieg(await getCollection('kreationen'));
 
 verlangeFreigabe(await getCollection('texte'), 'freigegeben', 'Texte');
 verlangeFreigabe(await getCollection('recht'), 'freigegeben', 'Rechtstexte');
@@ -22,7 +25,7 @@ verlangeFreigabe(await getCollection('kreationen'), 'bestaetigt', 'Kreationen');
 <Seite
   start
   titel={`Apéroplatten und Apéro-Kreationen in ${betrieb.ort} | ${betrieb.name}`}
-  beschreibung={`Von Hand gestaltete Apéro-Kreationen aus ${betrieb.ort}, für private Anlässe und Firmen. Frag deinen Apéro direkt bei Sibylle an.`}
+  beschreibung={`Von Hand gestaltete Apéroplatten aus ${betrieb.ort} AG, ab CHF ${ab.preis} für ${ab.personen} Personen. Für private Anlässe und Firmen, direkt bei Sibylle anfragen.`}
 >
   <Auftakt />
   <Versprechen />

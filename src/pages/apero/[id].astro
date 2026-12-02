@@ -75,7 +75,7 @@ const fragen = {
 };
 ---
 
-<Seite titel={seitentitel} beschreibung={beschreibung} pfad={krumen} daten={[angebot, fragen]} anlass={a.ort ? undefined : a.kurz}>
+<Seite titel={seitentitel} beschreibung={beschreibung} pfad={krumen} daten={[angebot, fragen]} anlass={a.ort ? undefined : a.kurz} bild={a.bild} bildAlt={a.bildAlt}>
   <Titelblatt krumen={krumen} etikett={a.etikett} titel={a.titel} bild>
     <p class="gross">{a.lead}</p>
     {frist && <p class="frist">{frist}</p>}

@@ -136,3 +136,10 @@ Die Search Console meldete `/apero/teamanlass/` als «Gefunden, zurzeit nicht in
 - **Marke im Titel:** nur, wo sie unter 62 Zeichen Platz hat, sonst in Kurzform «Apérozauber» oder gar nicht. Die Suchbegriffe vorne gehen vor.
 - **Saisonale Frist:** Eine Themenseite kann eine Frist tragen (`frist` mit Text, von, bis). Sie steht gut sichtbar über dem Knopf und verschwindet nach «bis» von selbst. Aktuell auf Weihnachten, Weihnachtsapéro für Firmen und Neujahrsapéro.
 - **Alt-Texte:** Die kleinen runden Bilder im Bestellfenster, das Siegel im Kopf und das Instagram-Zeichen tragen bewusst ein leeres Alt. Der Name steht jeweils direkt daneben oder im Link, ein Alt-Text würde ihn Vorleseprogrammen doppelt vorlesen. Die grossen Bilder derselben Kreationen tragen ihre Alt-Texte auf den Kreationsseiten.
+
+## KI-Suche: Einstiegspreis und Vorschaubild (2.12.2026)
+
+- **Einstiegspreis:** Der tiefste Plattenpreis aller Kreationen (heute CHF 70 für 4 bis 6 Personen) steht in der Beschreibung der Startseite, als `priceRange` in den strukturierten Daten und im ersten Absatz der `llms.txt`. Er wird beim Bau aus den Kreationen berechnet.
+- **Vorschaubild:** Jede Seite trägt als `og:image` ein eigenes Foto im Format 1200 × 630, nie mehr das Logo. Themenseiten und Kreationen ihr eigenes Bild, sonst die Platte mit Nelken. Bilder unter 1200 Pixel Breite (etwa das Porträt) fallen auf die Platte zurück. Hintergrund: Eine KI-Suche zeigte neben Apérozauber ein fremdes Foto.
+- **Liefergebiet** in den strukturierten Daten des Betriebs: Freiamt, Wohlen, Bremgarten, Muri, Lenzburg.
+- **Bing:** bewusst nicht eingerichtet.
