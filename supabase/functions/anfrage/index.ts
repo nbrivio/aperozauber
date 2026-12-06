@@ -1,8 +1,9 @@
 // Anfrage-Funktion für aperozauber.ch.
 //   POST /anfrage          nimmt die Anfrage des Formulars entgegen, speichert sie, meldet sie Sibylle
 //   POST /anfrage/versand  jede Minute vom Zeitplan aufgerufen: Mitteilungen nachholen, fällige Bestätigungen senden
-//   GET  /anfrage/selbst   Sibylle antwortet selbst: die automatische Bestätigung entfällt
-// Geheimnisse (Supabase Secrets): SMTP_USER, SMTP_PASS, CRON_GEHEIMNIS, TOKEN_GEHEIMNIS, IP_SALZ.
+// Geheimnisse (Supabase Secrets): SMTP_USER, SMTP_PASS, CRON_GEHEIMNIS, IP_SALZ.
+// Datenbankzugang über den neuen geheimen Schlüssel «default» (SUPABASE_SECRET_KEYS, von Supabase bereitgestellt).
+// Die alten JWT-Schlüssel (anon, service_role) sind abgeschaltet.
 // Optional: SMTP_HOST, SMTP_PORT, MAIL_VON, MAIL_AN, ERLAUBTE_HERKUENFTE.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import nodemailer from 'npm:nodemailer@6';
@@ -10,7 +11,9 @@ import { bestaetigungsMail, emailAus, mitteilungsMail, pruefeAnfrage } from './t
 import { sendezeit } from './sendezeit.mjs';
 
 const env = (name: string, vorgabe = '') => Deno.env.get(name) ?? vorgabe;
-const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } });
+const geheimerSchluessel = (JSON.parse(env('SUPABASE_SECRET_KEYS', '{}')) as Record<string, string>)['default'];
+if (!geheimerSchluessel) throw new Error('SUPABASE_SECRET_KEYS ohne Schlüssel «default»');
+const db = createClient(env('SUPABASE_URL'), geheimerSchluessel, { auth: { persistSession: false } });
 const erlaubt = env('ERLAUBTE_HERKUENFTE', 'https://www.aperozauber.ch,https://aperozauber.ch').split(',');
 const von = env('MAIL_VON', 'anfrage@aperozauber.ch');
 const an = env('MAIL_AN', 'anfrage@aperozauber.ch');
@@ -31,10 +34,6 @@ const post = () =>
   });
 
 const hex = (puffer: ArrayBuffer) => [...new Uint8Array(puffer)].map((b) => b.toString(16).padStart(2, '0')).join('');
-async function hmac(schluessel: string, text: string) {
-  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(schluessel), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(text)));
-}
 const sha = async (text: string) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
 function gleich(a: string, b: string) {
   if (a.length !== b.length) return false;
@@ -57,13 +56,10 @@ function kopf(herkunft: string | null) {
 const antwort = (status: number, koerper: unknown, herkunft: string | null = null) =>
   new Response(JSON.stringify(koerper), { status, headers: kopf(herkunft) });
 
-const selbstLink = async (id: string) => `${env('SUPABASE_URL')}/functions/v1/anfrage/selbst?id=${id}&t=${await hmac(env('TOKEN_GEHEIMNIS'), id)}`;
-
 async function sendeMitteilung(zeile: Record<string, any>) {
   const d = zeile.daten;
   const m = mitteilungsMail(d, {
     bestaetigungUm: zeile.bestaetigung_um && !zeile.bestaetigung_gesendet ? new Date(zeile.bestaetigung_um).getTime() : null,
-    selbstLink: await selbstLink(zeile.id),
   });
   await post().sendMail({ from: `Apérozauber Website <${von}>`, to: an, replyTo: m.replyTo ?? undefined, subject: m.betreff, text: m.text });
 }
@@ -207,23 +203,12 @@ async function versand(anfrage: Request) {
   return antwort(200, { ok: true, ...bericht });
 }
 
-async function selbst(anfrage: Request) {
-  const q = new URL(anfrage.url).searchParams;
-  const id = q.get('id') ?? '';
-  const t = q.get('t') ?? '';
-  const text = (s: string, status = 200) => new Response(s, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
-  if (!/^[0-9a-f-]{36}$/.test(id) || !gleich(t, await hmac(env('TOKEN_GEHEIMNIS'), id))) return text('Ungültiger Link.', 403);
-  const { data } = await db.from('anfragen').update({ selbst_antworten: true }).eq('id', id).is('bestaetigung_gesendet', null).select('id');
-  return text(data?.length ? 'Erledigt. Die automatische Bestätigung wird nicht gesendet. Du antwortest selbst.' : 'Die Bestätigung ist schon gesendet oder der Link ist nicht mehr gültig.');
-}
-
 Deno.serve(async (anfrage) => {
   const herkunft = anfrage.headers.get('origin');
   const weg = new URL(anfrage.url).pathname.replace(/\/+$/, '');
   try {
     if (anfrage.method === 'OPTIONS') return new Response(null, { status: 204, headers: kopf(herkunft) });
     if (anfrage.method === 'POST' && weg.endsWith('/versand')) return await versand(anfrage);
-    if (anfrage.method === 'GET' && weg.endsWith('/selbst')) return await selbst(anfrage);
     if (anfrage.method === 'POST') return await annehmen(anfrage, herkunft);
     return antwort(405, { ok: false });
   } catch (e) {

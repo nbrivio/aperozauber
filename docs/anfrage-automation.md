@@ -80,3 +80,8 @@ Reihenfolge der Einrichtung:
 - Hostpoint begrenzt den SMTP-Versand pro Stunde. Für das Volumen eines Apérobetriebs ist das weit genug.
 - Landet die Bestätigung im Spam, ist DMARC/DKIM die erste Stelle zum Prüfen.
 - Ein Formular, das Daten an einen Server schickt, braucht den angepassten Datenschutztext, bevor es scharf geht.
+
+## Änderungen (6.12.2026)
+
+- Der Link «Selbst antworten und die Bestätigung verhindern» ist ausgebaut (Entscheid Nicolas: wird nicht gebraucht). Die Bestätigung geht immer automatisch. Die Spalte `selbst_antworten` bleibt in der Tabelle, steht aber immer auf `false`. Das Geheimnis `TOKEN_GEHEIMNIS` wird nicht mehr gebraucht und kann in Supabase gelöscht werden.
+- Datenbankzugang der Funktion über den neuen geheimen Schlüssel `default` aus `SUPABASE_SECRET_KEYS` statt über den alten `service_role`-Schlüssel. Damit lassen sich die alten JWT-Schlüssel abschalten. Fassung 9 der Funktion, live getestet.

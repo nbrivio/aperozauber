@@ -106,7 +106,7 @@ const zuerich = (zeit) =>
   new Intl.DateTimeFormat('de-CH', { timeZone: 'Europe/Zurich', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(zeit));
 
 /** Die Mitteilung an Sibylle: ganze Anfrage, schnelle Wege zur Antwort, Zeitpunkt der Bestätigung. */
-export function mitteilungsMail(d, { bestaetigungUm, selbstLink }) {
+export function mitteilungsMail(d, { bestaetigungUm }) {
   const email = emailAus(d.kontakt);
   const wa = whatsappNummer(d.kontakt);
   const gruss = vorname(d.name);
@@ -118,7 +118,7 @@ export function mitteilungsMail(d, { bestaetigungUm, selbstLink }) {
     wege.push(`Anrufen: tel:+${wa}`);
   }
   const bestaetigung = bestaetigungUm
-    ? `Bestätigung an die Kundschaft: automatisch um ${zuerich(bestaetigungUm)} Uhr.\nSelbst antworten und die Bestätigung verhindern: ${selbstLink}`
+    ? `Bestätigung an die Kundschaft: automatisch um ${zuerich(bestaetigungUm)} Uhr.`
     : 'Keine automatische Bestätigung (keine E-Mail-Adresse angegeben).';
   const text = [
     `Neue Anfrage von ${d.name}`,

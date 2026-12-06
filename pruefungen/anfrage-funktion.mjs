@@ -36,7 +36,7 @@ wahr('Längen begrenzt', lang.daten.name.length === 120 && lang.daten.nachricht.
 // Kopfzeilen dürfen nichts einschleusen
 const boese = pruefeAnfrage({ name: 'Anna\r\nBcc: boese@example.com', kontakt: 'a@b.ch', ort: 'x\ny' });
 wahr('Name einzeilig', !/[\r\n]/.test(boese.daten.name));
-const mitteilung = mitteilungsMail(boese.daten, { bestaetigungUm: Date.now() + 1.2e6, selbstLink: 'https://x/selbst' });
+const mitteilung = mitteilungsMail(boese.daten, { bestaetigungUm: Date.now() + 1.2e6 });
 wahr('Betreff einzeilig', !/[\r\n]/.test(mitteilung.betreff));
 gleich('einzeilig', einzeilig('a\n\nb', 10), 'a b');
 
@@ -51,9 +51,9 @@ wahr('Link Info', best.text.includes('https://www.aperozauber.ch/info/'));
 const leer = bestaetigungsMail(pruefeAnfrage({ name: '1234', kontakt: 'a@b.ch' }).daten);
 wahr('ohne Angaben', leer.text.startsWith('Hoi\n') && !leer.text.includes('Das ist bei mir angekommen'));
 
-const tel = mitteilungsMail(pruefeAnfrage({ name: 'Ben', kontakt: '079 123 45 67', anlass: 'Geburtstag' }).daten, { bestaetigungUm: null, selbstLink: 'x' });
+const tel = mitteilungsMail(pruefeAnfrage({ name: 'Ben', kontakt: '079 123 45 67', anlass: 'Geburtstag' }).daten, { bestaetigungUm: null });
 wahr('Telefon: WhatsApp und Anruf', tel.text.includes('https://wa.me/41791234567?text=') && tel.text.includes('tel:+41791234567'));
 wahr('Telefon: keine Bestätigung', tel.text.includes('Keine automatische Bestätigung') && tel.replyTo === null);
-wahr('Mail: Reply-To', mitteilung.replyTo === 'a@b.ch' && mitteilung.text.includes('https://x/selbst'));
+wahr('Mail: Reply-To', mitteilung.replyTo === 'a@b.ch' && !mitteilung.text.includes('selbst') && mitteilung.text.includes('automatisch um'));
 
 b.schliesse('Eingabe, Kontakt, Mailtexte');
