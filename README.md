@@ -76,7 +76,9 @@ Die Seite `/grundlagen/` zeigt Farben, Schriften und Bausteine zur Abnahme. Sie 
 | `/uebermich/` | Sibylle |
 | `/info/` | Abholung, Lieferung, Depot, Bezahlung |
 | `/impressum/` | Impressum, AGB, Qualität & Hygiene, Datenschutz |
+| `/preise/` | Alle Preise je Kreation und Grösse, Beilagen, Abholung, Lieferung, Bezahlung, Absage. Nicht in der Hauptnavigation, verlinkt im Fuss und auf `/angebot/` |
 | `/llms.txt` | Sachliche Kurzfassung für Assistenten |
+| `/angebot.md`, `/preise.md`, `/firmenapero.md`, `/info.md` | Markdown-Fassungen der Hauptseiten für Assistenten, beim Bau aus `inhalt/` erzeugt |
 
 `/angebot`, `/uebermich`, `/info` und `/impressum` sind dieselben Adressen wie auf der bisherigen Seite.
 

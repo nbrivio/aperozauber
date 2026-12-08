@@ -17,3 +17,25 @@ export function einstieg(kreationen) {
   const groessen = kreationen.filter((k) => k.data.art === 'kreation').flatMap((k) => k.data.groessen);
   return groessen.reduce((tiefste, g) => (g.preis < tiefste.preis ? g : tiefste));
 }
+
+/** Satz zu jeder Platte, wörtlich wie auf den Kreationsseiten. */
+export const vonHand = 'Jede Platte stelle ich von Hand zusammen, deshalb gleicht keine der anderen.';
+export const richtpreis = 'Der Preis ist ein Richtpreis, verbindlich wird er mit meiner Bestätigung.';
+
+// Fragen aus «Gut zu wissen», die zu den Preisen gehören. Sie stehen wörtlich auf /info/ und werden hier nur ausgewählt.
+const preisfragen = ['Wie erfolgt die Abholung?', 'Lieferst du auch?', 'Wie kann ich bezahlen?', 'Kann ich wieder absagen?'];
+
+/** Die Fragen zu Abholung, Depot, Lieferung, Bezahlung und Absage aus der Info-Seite. Bricht ab, wenn eine fehlt. */
+export function fragenZuPreisen(info) {
+  return preisfragen.map((frage) => {
+    const treffer = info.fragen.find((f) => f.frage === frage);
+    if (!treffer) throw new Error(`Frage für die Preisseite fehlt in inhalt/seiten/info.md: «${frage}»`);
+    return treffer;
+  });
+}
+
+/** Kreationen in der Reihenfolge der Website, getrennt nach Platten und Beilagen. */
+export function sortiert(kreationen) {
+  const alle = [...kreationen].sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
+  return { alle, platten: alle.filter((k) => k.data.art === 'kreation'), beilagen: alle.filter((k) => k.data.art === 'beilage') };
+}

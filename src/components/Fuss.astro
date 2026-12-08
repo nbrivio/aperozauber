@@ -27,6 +27,7 @@ const gruppen = [
         <a href={`mailto:${betrieb.email}`}>{betrieb.email}</a> · <a href={`tel:${betrieb.telefon.replaceAll(' ', '')}`}>{betrieb.telefon.replaceAll(' ', '\u00a0')}</a>
       </span>
       <a href={betrieb.instagram} rel="noopener noreferrer">Instagram @aperozauber</a>
+      <a href={pfad('/preise/')}>Alle Preise</a>
     </div>
     <nav aria-label="Rechtliches">
       {recht.map((r) => <a href={`${start}impressum/#${r.id}`}>{r.data.kurz ?? r.data.titel}</a>)}

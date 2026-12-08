@@ -1,0 +1,107 @@
+---
+// Alle Preise auf einer Seite. Preise, Grössen und Fragen kommen aus denselben Dateien wie
+// die Kreationsseiten und /info/. Hier wird nichts eingetippt.
+import { getCollection, getEntry } from 'astro:content';
+import Seite from '../layouts/Seite.astro';
+import Titelblatt from '../components/Titelblatt.astro';
+import Klappfragen from '../components/Klappfragen.astro';
+import { pfad } from '../inhalt/pfad.js';
+import { preiszeile, richtpreis, fragenZuPreisen, sortiert } from '../inhalt/preis.js';
+
+const s = (await getEntry('seiten', 'preise')).data;
+const angebot = (await getEntry('texte', 'angebot')).data;
+const info = (await getEntry('seiten', 'info')).data;
+const { platten, beilagen } = sortiert(await getCollection('kreationen'));
+const krumen = [['Preise', '/preise/']];
+const katalog = `${new URL(pfad('/preise/'), Astro.site).href}#katalog`;
+---
+
+<Seite titel={s.seitentitel} beschreibung={s.beschreibung} pfad={krumen} markdown="/preise.md" katalog hauptinhalt={katalog}>
+  <Titelblatt krumen={krumen} etikett={s.etikett} titel={s.titel}>
+    <p class="gross">{angebot.etikett}. {richtpreis}</p>
+  </Titelblatt>
+
+  <section class="abschnitt" aria-labelledby="preise-platten">
+    <div class="innen">
+      <h2 id="preise-platten">Platten</h2>
+      <div class="abschnitt__inhalt liste">
+        {
+          platten.map(({ id, data: k }) => (
+            <div class="eintrag">
+              <h3><a href={pfad(`/angebot/${id}/`)}>{k.name}</a></h3>
+              <table class="groessen">
+                <caption class="verborgen">Grössen und Preise von {k.name}</caption>
+                <thead class="verborgen"><tr><th scope="col">Grösse</th><th scope="col">Personen</th><th scope="col">Preis</th></tr></thead>
+                <tbody>
+                  {k.groessen.map((g) => <tr><th scope="row">{g.groesse}</th><td>für {g.personen} Personen</td><td>ab CHF&nbsp;{g.preis}</td></tr>)}
+                </tbody>
+              </table>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="preise-beilagen">
+    <div class="innen">
+      <h2 id="preise-beilagen">Beilagen</h2>
+      <div class="abschnitt__inhalt liste">
+        {
+          beilagen.map(({ id, data: k }) => (
+            <div class="eintrag eintrag--zeile">
+              <h3><a href={pfad(`/angebot/${id}/`)}>{k.name}</a></h3>
+              <p class="betrag">{preiszeile(k)}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="preise-wissen">
+    <div class="innen">
+      <h2 id="preise-wissen">Gut zu wissen</h2>
+      <div class="abschnitt__inhalt prosa">
+        <Klappfragen fragen={fragenZuPreisen(info)} />
+        <p><a href={pfad('/info/')}>Abholung, Lieferung und Bezahlung</a></p>
+      </div>
+    </div>
+  </section>
+</Seite>
+
+<style>
+  .liste {
+    display: grid;
+    gap: clamp(28px, 4vw, 44px);
+  }
+  .eintrag h3 {
+    margin: 0 0 6px;
+    font: 400 32px/1.1 var(--az-font-display);
+  }
+  .eintrag h3 a {
+    text-decoration: none;
+  }
+  .eintrag--zeile {
+    display: grid;
+    gap: 4px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--az-linie);
+  }
+  /* Auf dem Handy steht der Preis immer unter dem Namen, sonst springt er je nach Länge des Namens. */
+  @media (min-width: 640px) {
+    .eintrag--zeile {
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      gap: 16px;
+    }
+  }
+  .betrag {
+    margin: 0;
+    font: 500 13px/1 var(--az-font-body);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
