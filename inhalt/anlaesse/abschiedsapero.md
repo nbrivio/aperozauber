@@ -1,8 +1,8 @@
 ---
 titel: "Abschiedsapéro. *Danke sagen, wie es sich gehört*"
 etikett: "Für den Abschied im Team"
-seitentitel: "Abschiedsapéro bestellen: Apéroplatten ab {ab}, Aargau"
-beschreibung: "Abschiedsapéro bestellen für Pensionierung oder Stellenwechsel: Apéroplatten ab {ab}, von Hand gestaltet in Villmergen AG, geliefert oder zum Abholen."
+seitentitel: "Abschiedsapéro: Apéroplatten ab {ab}, Aargau"
+beschreibung: "Abschiedsapéro bestellen für Pensionierung oder Stellenwechsel: Apéroplatten ab {ab} von Sibylle’s Apérozauber in Villmergen AG, geliefert oder zum Abholen."
 lead: "Jemand aus dem Team geht, und du organisierst den Abschied. Ich bereite einen Apéro vor, der zeigt, dass diese Person geschätzt wird."
 kurz: "Abschiedsapéro"
 knopf: "Abschiedsapéro anfragen"

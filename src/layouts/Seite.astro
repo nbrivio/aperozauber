@@ -72,6 +72,8 @@ const graph = {
       currenciesAccepted: 'CHF',
       areaServed: ['Freiamt', 'Wohlen AG', 'Bremgarten AG', 'Muri AG', 'Lenzburg'].map((name) => ({ '@type': 'Place', name })),
       name: betrieb.name,
+      // So suchen viele: ohne Vornamen, mit und ohne Akzent.
+      alternateName: betrieb.kurznamen,
       url: anfang,
       email: betrieb.email,
       telephone: betrieb.telefon.replaceAll(' ', ''),
@@ -92,6 +94,7 @@ const graph = {
       '@id': `${anfang}#website`,
       url: anfang,
       name: betrieb.name,
+      alternateName: betrieb.kurznamen,
       inLanguage: 'de-CH',
       publisher: { '@id': `${anfang}#betrieb` },
     },

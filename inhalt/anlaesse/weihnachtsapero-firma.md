@@ -1,8 +1,8 @@
 ---
 titel: "Weihnachtsapéro fürs Team. *Ein Danke zum Jahresende*"
 etikett: "Für den Weihnachtsapéro der Firma"
-seitentitel: "Weihnachtsapéro für Firmen bestellen: ab {ab}, Aargau"
-beschreibung: "Weihnachtsapéro fürs Team bestellen: Apéroplatten ab {ab}, von Hand gestaltet in Villmergen AG, geliefert an den Firmensitz, auf Rechnung."
+seitentitel: "Weihnachtsapéro für Firmen: Platten ab {ab}"
+beschreibung: "Weihnachtsapéro fürs Team bestellen: Apéroplatten ab {ab} von Sibylle’s Apérozauber in Villmergen AG, geliefert an den Firmensitz, auf Rechnung."
 lead: "Du organisierst den Weihnachtsapéro für dein Team? Ich bereite die Platten vor und liefere sie zu euch."
 kurz: "Weihnachtsapéro für Firmen"
 knopf: "Weihnachtsapéro fürs Team anfragen"
