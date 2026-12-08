@@ -5,7 +5,8 @@ import Seite from '../../layouts/Seite.astro';
 import Titelblatt from '../../components/Titelblatt.astro';
 import { betrieb } from '../../inhalt/betrieb.js';
 import { pfad } from '../../inhalt/pfad.js';
-import { preiszeile } from '../../inhalt/preis.js';
+import { preiszeile, vonHand, richtpreis } from '../../inhalt/preis.js';
+import { angebote } from '../../inhalt/angebote.js';
 
 export async function getStaticPaths() {
   const alle = (await getCollection('kreationen')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
@@ -20,7 +21,6 @@ const allergien = info.fragen.find((f) => f.frage.includes('Allergien'));
 const krumen = [['Kreationen', '/angebot/'], [k.name, `/angebot/${kreation.id}/`]];
 const adresse = new URL(pfad(`/angebot/${kreation.id}/`), Astro.site).href;
 const anfang = new URL(pfad('/'), Astro.site).href;
-const preise = k.art === 'kreation' ? k.groessen.map((g) => g.preis) : [k.stueckpreis];
 const text = kreation.body.trim();
 const beschreibung = k.beschreibung ?? `${k.name} von ${betrieb.name} aus ${betrieb.ort}: ${text}`.slice(0, 157).replace(/[\s,.:]+\S*$/, '') + '.';
 
@@ -32,14 +32,8 @@ const produkt = {
   category: k.art === 'kreation' ? 'Apéroplatte' : 'Beilage',
   brand: { '@id': `${anfang}#betrieb` },
   ...(k.bild && { image: new URL(k.bild.src, Astro.site).href }),
-  offers: {
-    '@type': 'AggregateOffer',
-    priceCurrency: 'CHF',
-    lowPrice: Math.min(...preise),
-    highPrice: Math.max(...preise),
-    offerCount: preise.length,
-    seller: { '@id': `${anfang}#betrieb` },
-  },
+  // Je Grösse ein Angebot mit eigenem Preis, aus derselben Datei wie die Tabelle unten.
+  offers: angebote(kreation, Astro.site),
 };
 ---
 
@@ -70,7 +64,7 @@ const produkt = {
             <p class="gross">{preiszeile(k)}</p>
           )
         }
-        <p>Jede Platte stelle ich von Hand zusammen, deshalb gleicht keine der anderen. Der Preis ist ein Richtpreis, verbindlich wird er mit meiner Bestätigung.</p>
+        <p>{vonHand} {richtpreis}</p>
         {allergien && <p>{allergien.antwort}</p>}
         <p><a href={pfad('/info/')}>Abholung, Lieferung und Bezahlung</a></p>
       </div>

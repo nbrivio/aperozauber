@@ -17,6 +17,7 @@ const quellen = (pfad) => {
   if (bereich === 'firmenapero') {
     return ['inhalt/seiten/firmenapero.md', 'src/pages/firmenapero.astro', 'inhalt/kreationen', 'inhalt/firmen.json', 'src/components/Anlaesse.astro'];
   }
+  if (bereich === 'preise') return ['inhalt/seiten/preise.md', 'src/pages/preise.astro', 'inhalt/kreationen', 'inhalt/seiten/info.md', 'inhalt/texte/angebot.md'];
   if (bereich === 'impressum') return ['inhalt/recht', 'src/pages/impressum.astro'];
   return [`inhalt/seiten/${bereich}.md`, `src/pages/${bereich}.astro`];
 };

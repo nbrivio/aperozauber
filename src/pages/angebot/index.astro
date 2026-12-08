@@ -23,9 +23,12 @@ const liste = {
   beschreibung="Bergzauber, Waldmeister, Antipastizauber und Früchtezauber in drei Grössen, dazu selbstgebackenes Brot, Chutney und Feigensenf. Mit Preisen."
   pfad={krumen}
   daten={[liste]}
+  markdown="/angebot.md"
+  katalog
 >
   <Titelblatt krumen={krumen} etikett="Kreationen und Beilagen" titel={t.titel}>
     <p class="gross">{t.etikett}</p>
+    <a class="weiter" href={pfad('/preise/')}>Alle Preise</a>
   </Titelblatt>
 
   <div class="gitter">

@@ -19,7 +19,7 @@ const firmenanlaesse = (await getCollection('anlaesse')).filter((a) => a.data.ar
 const krumen = [['Firmenapéro', '/firmenapero/']];
 ---
 
-<Seite titel={s.seitentitel} beschreibung={s.beschreibung} pfad={krumen} bild={s.bild} bildAlt={s.bildAlt}>
+<Seite titel={s.seitentitel} beschreibung={s.beschreibung} pfad={krumen} markdown="/firmenapero.md" bild={s.bild} bildAlt={s.bildAlt}>
   <Titelblatt krumen={krumen} etikett={s.etikett} titel={s.titel} bild>
     <p class="gross">{s.lead}</p>
     <a class="knopf" href="#anfrage">Als Firma anfragen</a>

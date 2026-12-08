@@ -143,3 +143,14 @@ Die Search Console meldete `/apero/teamanlass/` als «Gefunden, zurzeit nicht in
 - **Vorschaubild:** Jede Seite trägt als `og:image` ein eigenes Foto im Format 1200 × 630, nie mehr das Logo. Themenseiten und Kreationen ihr eigenes Bild, sonst die Platte mit Nelken. Bilder unter 1200 Pixel Breite (etwa das Porträt) fallen auf die Platte zurück. Hintergrund: Eine KI-Suche zeigte neben Apérozauber ein fremdes Foto.
 - **Liefergebiet** in den strukturierten Daten des Betriebs: Freiamt, Wohlen, Bremgarten, Muri, Lenzburg.
 - **Bing:** bewusst nicht eingerichtet.
+
+## Lesbarkeit für Assistenten (8.12.2026)
+
+Umsetzung eines Audits zur Lesbarkeit für KI-Assistenten und Suche. Kein neuer Werbetext: Jeder Satz stammt aus den bestehenden Inhaltsdateien.
+
+- **Eine Quelle für Preise:** `inhalt/kreationen/` speist Karten, Kreationsseiten, `/preise/`, die strukturierten Daten und die Markdown-Fassungen. Eine Preisänderung ist eine Änderung an einer Stelle.
+- **`/preise/`:** alle Platten je Grösse, die Beilagen und die Fragen zu Abholung, Lieferung, Bezahlung und Absage, wörtlich aus `inhalt/seiten/info.md`. Nicht in der Hauptnavigation, verlinkt im Fuss («Alle Preise») und auf `/angebot/`.
+- **Strukturierte Daten:** Jede Kreationsseite nennt je Grösse ein eigenes Angebot mit Preis statt einer Spanne. Startseite, `/angebot/` und `/preise/` tragen im Betrieb den ganzen Angebotskatalog.
+- **Markdown-Fassungen:** `/angebot.md`, `/preise.md`, `/firmenapero.md` und `/info.md`, beim Bau erzeugt. Die HTML-Seiten verweisen im Kopf darauf, jede Seite zusätzlich auf `/llms.txt`.
+- **robots.txt:** Auf der richtigen Adresse sind Suchdienste und Assistenten zusätzlich namentlich willkommen (Liste in `src/inhalt/crawler.js`). Die Testadresse bleibt gesperrt. Die Vermerk-Prüfung lässt genau diese offiziellen Kennungen zu.
+- **Bewusst nicht:** Ein Formular als aufrufbares Werkzeug für Assistenten lohnt sich erst, wenn die Anfrage serverseitig entgegengenommen wird.

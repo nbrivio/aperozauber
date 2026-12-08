@@ -11,6 +11,7 @@ import { getCollection } from 'astro:content';
 import standardBild from '../assets/bilder/platte-nelken.webp';
 import { betrieb } from '../inhalt/betrieb.js';
 import { einstieg } from '../inhalt/preis.js';
+import { katalog as angebotskatalog } from '../inhalt/angebote.js';
 import { istLive } from '../inhalt/stufe.js';
 import { pfad } from '../inhalt/pfad.js';
 import schriftTitel from '../assets/schriften/instrument-serif-latin-400-normal.woff2?url';
@@ -29,6 +30,12 @@ const {
   anlass,
   bild = standardBild,
   bildAlt = standardAlt,
+  // Markdown-Fassung der Seite für Assistenten, etwa '/angebot.md'.
+  markdown,
+  // Alle Angebote mit Preis je Grösse im Knoten des Betriebs (Startseite, /angebot/, /preise/).
+  katalog = false,
+  // Kennung des Hauptinhalts der Seite für die strukturierten Daten.
+  hauptinhalt,
 } = Astro.props;
 
 if (beschreibung.length > 160) {
@@ -48,7 +55,8 @@ const zuschnitt = (quelle) => getImage({ src: quelle, width: 1200, height: 630, 
 const tauglich = bild.width >= 1200 && bild.height >= 630;
 const vorschau = new URL((await zuschnitt(tauglich ? bild : standardBild)).src, Astro.site).href;
 const betriebsbild = new URL((await zuschnitt(standardBild)).src, Astro.site).href;
-const ab = einstieg(await getCollection('kreationen'));
+const kreationen = await getCollection('kreationen');
+const ab = einstieg(kreationen);
 const finden = istLive && !intern;
 
 // Ein Block je Seite, dieselbe Kennung für dieselbe Sache auf allen Seiten.
@@ -77,6 +85,7 @@ const graph = {
         addressCountry: betrieb.land,
       },
       sameAs: [betrieb.instagram],
+      ...(katalog && { hasOfferCatalog: angebotskatalog(kreationen, Astro.site) }),
     },
     {
       '@type': 'WebSite',
@@ -95,6 +104,7 @@ const graph = {
       inLanguage: 'de-CH',
       isPartOf: { '@id': `${anfang}#website` },
       about: { '@id': `${anfang}#betrieb` },
+      ...(hauptinhalt && { mainEntity: { '@id': hauptinhalt } }),
       ...(brotkrumen.length > 0 && { breadcrumb: { '@id': `${adresse}#pfad` } }),
     },
     ...(brotkrumen.length > 0
@@ -129,6 +139,8 @@ const graph = {
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href={pfad('/favicon.png')} type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href={pfad('/apple-touch-icon.png')} />
+    <link rel="alternate" type="text/plain" href={pfad('/llms.txt')} title="llms.txt" />
+    {markdown && <link rel="alternate" type="text/markdown" href={pfad(markdown)} />}
     <link rel="preload" href={schriftTitel} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={schriftText} as="font" type="font/woff2" crossorigin />
     {start && <link rel="preload" href={schriftHand} as="font" type="font/woff2" crossorigin />}
