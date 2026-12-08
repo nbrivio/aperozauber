@@ -12,6 +12,7 @@ const schema = z.object({
   email: z.email(),
   telefon: z.string().regex(/^\+41 \d{2} \d{3} \d{2} \d{2}$/),
   instagram: z.url(),
+  kurznamen: z.array(z.string().min(1)).min(1),
 });
 
 export const betrieb = schema.parse(roh);
