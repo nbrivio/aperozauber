@@ -13,6 +13,8 @@ const schema = z.object({
   telefon: z.string().regex(/^\+41 \d{2} \d{3} \d{2} \d{2}$/),
   instagram: z.url(),
   kurznamen: z.array(z.string().min(1)).min(1),
+  // Was der Betrieb anbietet, in den Worten der Kundschaft. Jeder Begriff muss sichtbar auf der Startseite stehen.
+  produktbegriffe: z.array(z.string().min(1)).min(1),
 });
 
 export const betrieb = schema.parse(roh);
