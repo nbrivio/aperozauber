@@ -1,6 +1,6 @@
 ---
 kapitel: auftakt
-etikett: "Apéro-Kreationen aus Villmergen"
+etikett: "Apéroplatten aus Villmergen"
 hand: "More apéro, per favore."
 zeig: "scrollen und aufmachen"
 titel: "Das Beste am Apéro? Die Menschen *drumherum*"

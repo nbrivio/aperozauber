@@ -74,6 +74,8 @@ const graph = {
       name: betrieb.name,
       // So suchen viele: ohne Vornamen, mit und ohne Akzent.
       alternateName: betrieb.kurznamen,
+      // Suchdienste und Assistenten lesen hier, wofür die Marke steht.
+      knowsAbout: betrieb.produktbegriffe,
       url: anfang,
       email: betrieb.email,
       telephone: betrieb.telefon.replaceAll(' ', ''),
@@ -179,4 +181,5 @@ const graph = {
 <script>
   import '../skripte/anfrage.js';
   import '../skripte/kopflinie.js';
+  import '../skripte/werkzeuge.js';
 </script>

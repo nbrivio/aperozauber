@@ -17,6 +17,18 @@ const kreationen = (await getCollection('kreationen')).sort((a, b) => a.data.rei
 const groessen = (await getEntry('texte', 'angebot')).data.etikett;
 const ziel = process.env.SITE_ANFRAGE_ZIEL ?? '';
 const telefon = betrieb.telefon.replaceAll(' ', ' ');
+// Dasselbe Angebot als Daten für die Werkzeuge der Browser-Assistenten (skripte/werkzeuge.js).
+const katalog = kreationen.map(({ id, body, data: k }) => ({
+  id,
+  name: k.name,
+  art: k.art,
+  ...(k.notiz && { notiz: k.notiz }),
+  ...(body?.trim() && { inhalt: body.trim() }),
+  ...(k.art === 'kreation' ? { groessen: k.groessen } : { stueckpreis: k.stueckpreis, einheit: k.einheit }),
+  ...(k.vegetarisch !== undefined && { vegetarisch: k.vegetarisch }),
+  ...(k.allergene && { allergene: k.allergene }),
+  url: new URL(pfad(`/angebot/${id}/`), Astro.site).href,
+}));
 ---
 
 <section class="anfrage dunkel" id="anfrage" aria-labelledby="anfrage-titel">
@@ -37,6 +49,7 @@ const telefon = betrieb.telefon.replaceAll(' ', ' ');
         data-anfrage
         data-ziel={ziel || undefined}
         data-meldungen={JSON.stringify(m)}
+        data-katalog={JSON.stringify({ betrieb: `${betrieb.name}, ${betrieb.ort} AG`, kreationen: katalog })}
         action={`mailto:${betrieb.email}`}
         method="post"
         enctype="text/plain"
