@@ -238,8 +238,10 @@ const fragen = {
   .abschnitt--breit .innen {
     margin-bottom: 28px;
   }
+  /* Die Karten stehen im Abschnitt, der schon den Rand trägt: gleich breit wie Titel und Linie. */
   .gitter {
     padding-inline: 0;
+    max-width: var(--az-content-width);
   }
   .abschnitt--breit .gitter {
     padding-bottom: clamp(70px, 9vw, 130px);

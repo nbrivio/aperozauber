@@ -91,20 +91,22 @@ const krumen = [['Firmenapéro', '/firmenapero/']];
     padding-inline: 0;
   }
   .abschnitt--bilder .innen {
-    margin: 0 var(--rand) 28px;
+    margin: 0 var(--kante) 28px;
   }
   /* Die Karten stehen nebeneinander und lassen sich seitlich blättern, wie auf der Startseite. */
   .abschnitt--schiene {
     padding-inline: 0;
   }
   .abschnitt--schiene .innen {
-    margin: 0 var(--rand) 22px;
+    margin: 0 var(--kante) 22px;
   }
   .karte h3 {
     font-size: 32px;
   }
   .abschnitt--wand :global(.wand) {
     margin-top: 0;
+    max-width: var(--az-content-width);
+    margin-inline: auto;
   }
   .punkte--vier {
     gap: 0;
