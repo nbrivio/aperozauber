@@ -1,5 +1,5 @@
 // Prüft die Logik der Anfrage-Funktion: Eingabe, Kontakterkennung, Mailtexte.
-import { pruefeAnfrage, emailAus, whatsappNummer, vorname, bestaetigungsMail, mitteilungsMail, einzeilig } from '../supabase/functions/anfrage/text.mjs';
+import { pruefeAnfrage, pruefeHerkunft, herkunftsZeile, emailAus, whatsappNummer, vorname, bestaetigungsMail, mitteilungsMail, einzeilig } from '../supabase/functions/anfrage/text.mjs';
 import { bericht } from './dateien.mjs';
 
 const b = bericht('Anfrage-Funktion');
@@ -56,4 +56,13 @@ wahr('Telefon: WhatsApp und Anruf', tel.text.includes('https://wa.me/41791234567
 wahr('Telefon: keine Bestätigung', tel.text.includes('Keine automatische Bestätigung') && tel.replyTo === null);
 wahr('Mail: Reply-To', mitteilung.replyTo === 'a@b.ch' && !mitteilung.text.includes('selbst') && mitteilung.text.includes('automatisch um'));
 
-b.schliesse('Eingabe, Kontakt, Mailtexte');
+// Herkunft: nur Pfad, Name der verweisenden Website und UTM, alles andere fällt weg
+gleich('Herkunft', pruefeHerkunft({ einstieg: '/apero/abschiedsapero/', verweis: 'www.google.com', utm_source: 'gbp', fremd: 'x' }), { einstieg: '/apero/abschiedsapero/', verweis: 'www.google.com', utm_source: 'gbp' });
+gleich('Herkunft ohne Unsinn', pruefeHerkunft({ einstieg: 'https://boese.example/', verweis: 'a b', utm_medium: 'x\ny' }), { utm_medium: 'x y' });
+gleich('Herkunft fehlt', pruefeAnfrage({ name: 'A', kontakt: 'a@b.ch' }).daten.herkunft, {});
+gleich('Herkunftszeile', herkunftsZeile({ einstieg: '/angebot/', utm_source: 'gbp' }), 'Gefunden über: direkt → /angebot/ (utm_source=gbp)');
+const mitHerkunft = mitteilungsMail(pruefeAnfrage({ name: 'A', kontakt: 'a@b.ch', herkunft: { einstieg: '/', verweis: 'www.google.com' } }).daten, { bestaetigungUm: null });
+wahr('Herkunft in der Mitteilung', mitHerkunft.text.endsWith('Gefunden über: www.google.com → /'));
+wahr('Herkunft nicht in der Bestätigung', !bestaetigungsMail(pruefeAnfrage({ name: 'A', kontakt: 'a@b.ch', herkunft: { einstieg: '/' } }).daten).text.includes('Gefunden'));
+
+b.schliesse('Eingabe, Kontakt, Herkunft, Mailtexte');

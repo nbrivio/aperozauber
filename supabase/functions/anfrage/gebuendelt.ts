@@ -76,6 +76,31 @@ function vorname(name) {
   return /^[\p{L}][\p{L}'’-]{0,39}$/u.test(erstes) ? erstes : '';
 }
 
+const UTM = ['source', 'medium', 'campaign', 'term', 'content'];
+
+/** Woher die Anfrage kam: erste Seite des Besuchs, verweisende Website (nur der Name), UTM-Angaben.
+ * Keine Cookies, keine Kennung der Person. Alles Unerwartete fällt weg. */
+function pruefeHerkunft(roh) {
+  if (!roh || typeof roh !== 'object' || Array.isArray(roh)) return {};
+  const h = {};
+  const einstieg = einzeilig(roh.einstieg, 200);
+  if (/^\/[\w\-./%]*$/.test(einstieg)) h.einstieg = einstieg;
+  const verweis = einzeilig(roh.verweis, 120).toLowerCase();
+  if (/^[a-z0-9.-]+\.[a-z]{2,}$/.test(verweis)) h.verweis = verweis;
+  for (const name of UTM) {
+    const wert = einzeilig(roh[`utm_${name}`], 100);
+    if (wert) h[`utm_${name}`] = wert;
+  }
+  return h;
+}
+
+/** Eine Zeile für die Mitteilung, etwa «google.com → /apero/abschiedsapero/ (utm_source=gbp)». */
+function herkunftsZeile(h = {}) {
+  if (!h.einstieg && !h.verweis && !UTM.some((n) => h[`utm_${n}`])) return '';
+  const utm = UTM.filter((n) => h[`utm_${n}`]).map((n) => `utm_${n}=${h[`utm_${n}`]}`).join(', ');
+  return `Gefunden über: ${h.verweis ?? 'direkt'} → ${h.einstieg ?? '?'}${utm ? ` (${utm})` : ''}`;
+}
+
 /** Prüft die Eingabe des Formulars. Gibt gesäuberte Daten zurück oder den Grund der Ablehnung. */
 function pruefeAnfrage(roh) {
   if (!roh || typeof roh !== 'object' || Array.isArray(roh)) return { ok: false, grund: 'form' };
@@ -100,6 +125,7 @@ function pruefeAnfrage(roh) {
       ort: einzeilig(roh.ort, 120),
       wuensche: bereinige(roh.wuensche, 1000),
       nachricht: bereinige(roh.nachricht, 4000),
+      herkunft: pruefeHerkunft(roh.herkunft),
     },
   };
 }
@@ -169,6 +195,7 @@ function mitteilungsMail(d, { bestaetigungUm }) {
     ...wege,
     '',
     bestaetigung,
+    ...(herkunftsZeile(d.herkunft) ? [herkunftsZeile(d.herkunft)] : []),
   ].join('\n');
   const betreff = einzeilig(`Neue Anfrage: ${d.name}${d.datum ? `, ${d.datum}` : ''}${d.anlass ? `, ${d.anlass}` : ''}`, 120);
   return { betreff, text, replyTo: email };
