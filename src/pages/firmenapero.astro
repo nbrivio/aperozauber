@@ -1,6 +1,6 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
-import { Picture } from 'astro:assets';
+import Foto from '../components/Foto.astro';
 import Seite from '../layouts/Seite.astro';
 import Titelblatt from '../components/Titelblatt.astro';
 import Galerie from '../components/Galerie.astro';
@@ -24,7 +24,7 @@ const krumen = [['Firmenapéro', '/firmenapero/']];
     <p class="gross">{s.lead}</p>
     <a class="knopf" href="#anfrage">Als Firma anfragen</a>
     <div class="bild" slot="bild">
-      <Picture src={s.bild} alt={s.bildAlt} formats={['avif', 'webp']} widths={[520, 760]} sizes="(max-width: 560px) 90vw, 520px" loading="eager" fetchpriority="high" />
+      <Foto src={s.bild} alt={s.bildAlt} formats={['avif', 'webp']} widths={[520, 760]} sizes="(max-width: 560px) 90vw, 520px" loading="eager" fetchpriority="high" />
     </div>
   </Titelblatt>
 
@@ -54,7 +54,7 @@ const krumen = [['Firmenapéro', '/firmenapero/']];
         karten.map(({ id, k, Content }) => (
           <article class="karte">
             <div class="bild">
-              <Picture src={k.bild} alt={k.bildAlt} formats={['avif', 'webp']} widths={[330, 660]} sizes="(max-width: 640px) 90vw, 330px" loading="lazy" />
+              <Foto src={k.bild} alt={k.bildAlt} formats={['avif', 'webp']} widths={[330, 660]} sizes="(max-width: 640px) 90vw, 330px" loading="lazy" />
             </div>
             <div class="inhalt">
               <h3><a href={pfad(`/angebot/${id}/`)}>{k.name}</a></h3>

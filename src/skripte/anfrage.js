@@ -63,6 +63,9 @@ function anfrage() {
     meldung.classList.toggle('fehler', fehler);
   }
 
+  // Betreff und Text für das Mailprogramm, dieselben Angaben wie im Formular.
+  const mailAdresse = (a, text) => `${adresse}?subject=${encodeURIComponent(a.anlass ? `Apéro-Anfrage (${a.anlass})` : 'Apéro-Anfrage')}&body=${encodeURIComponent(text)}`;
+
   function danke(text) {
     const dank = fenster.querySelector('[data-dank]').content.cloneNode(true);
     dank.querySelector('[data-danktext]').textContent = text;
@@ -78,7 +81,7 @@ function anfrage() {
 
     // Ohne Empfänger auf dem Server geht die Anfrage über das eigene Mailprogramm.
     if (!ziel) {
-      location.href = `${adresse}?subject=${encodeURIComponent(a.anlass ? `Apéro-Anfrage (${a.anlass})` : 'Apéro-Anfrage')}&body=${encodeURIComponent(text)}`;
+      location.href = mailAdresse(a, text);
       melde(texte.mailprogramm);
       return;
     }
@@ -100,12 +103,19 @@ function anfrage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ ...a, nachricht: text, website: feld('website'), dauer: Date.now() - geladen }),
+        // Hängt die Verbindung, soll niemand ewig warten: nach 15 Sekunden gilt es als Fehler.
+        signal: AbortSignal.timeout(15000),
       });
       if (!antwort.ok) throw new Error(`Antwort ${antwort.status}`);
       // Der Dank erscheint erst hier, wenn der Versand wirklich geklappt hat.
       danke(texte.gesendet);
     } catch {
-      melde(texte.fehler, true);
+      // Ein zweiter Weg mit denselben Angaben: das eigene Mailprogramm, fertig ausgefüllt. WhatsApp steht gleich daneben.
+      melde(`${texte.fehler} `, true);
+      const ausweg = document.createElement('a');
+      ausweg.href = mailAdresse(a, text);
+      ausweg.textContent = texte.perMail;
+      meldung.append(ausweg);
     } finally {
       knopf.disabled = false;
     }

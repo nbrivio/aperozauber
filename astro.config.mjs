@@ -42,6 +42,34 @@ export default defineConfig({
       },
     }),
     {
+      // Bilder in die Sitemap: je Seite die Fotos mit Alt-Text, so wie sie im <img> stehen.
+      // Die Bildersuche ist für Essen ein eigener Einstieg, und Google findet so auch Bilder weiter unten auf der Seite.
+      name: 'sitemap-bilder',
+      hooks: {
+        'astro:build:done': ({ dir }) => {
+          const ordner = fileURLToPath(dir);
+          const karte = `${ordner}sitemap-0.xml`;
+          // Die Bildangaben gehören ans Ende jedes Eintrags, nach loc und lastmod.
+          const xml = readFileSync(karte, 'utf8').replace(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/g, (treffer, adresse, rest) => {
+            const teil = new URL(adresse).pathname.slice(base.replace(/\/$/, '').length).replace(/^\//, '');
+            const html = readFileSync(`${ordner}${teil}index.html`, 'utf8');
+            const inhalt = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+            const bilder = new Set();
+            for (const [tag] of inhalt.matchAll(/<img\b[^>]*>/g)) {
+              const quelle = tag.match(/\ssrc="([^"]+)"/)?.[1];
+              const alt = tag.match(/\salt="([^"]*)"/)?.[1];
+              if (quelle && alt) bilder.add(new URL(quelle, site).href);
+            }
+            const eintraege = [...bilder].map((bild) => `<image:image><image:loc>${bild}</image:loc></image:image>`).join('');
+            return `<url><loc>${adresse}</loc>${rest}${eintraege}</url>`;
+          });
+          // Der Namensraum für Bilder steht schon im Kopf der Sitemap.
+          if (!xml.includes('xmlns:image=')) throw new Error('Sitemap ohne Namensraum für Bilder.');
+          writeFileSync(karte, xml);
+        },
+      },
+    },
+    {
       // Die bisherige Seite lieferte ihre Sitemap unter /sitemap.xml. Wer sie so eingereicht hat, findet sie weiter dort.
       name: 'sitemap-alter-pfad',
       hooks: {

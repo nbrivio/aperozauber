@@ -1,6 +1,6 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
-import { Picture } from 'astro:assets';
+import Foto from '../Foto.astro';
 import { titelAlsHtml } from '../../inhalt/titel.js';
 import Preise from '../Preise.astro';
 import { pfad } from '../../inhalt/pfad.js';
@@ -21,7 +21,7 @@ const karten = await Promise.all(kreationen.map(async (k) => ({ id: k.id, k: k.d
         <article class="karte">
           <div class:list={['bild', k.bild ? null : `ton-${k.ton}`]}>
             {k.bild ? (
-              <Picture src={k.bild} alt={k.bildAlt} formats={['avif', 'webp']} widths={[330, 660]} sizes="(max-width: 420px) 78vw, 330px" loading="lazy" />
+              <Foto src={k.bild} alt={k.bildAlt} formats={['avif', 'webp']} widths={[330, 660]} sizes="(max-width: 420px) 78vw, 330px" loading="lazy" />
             ) : (
               <span class="hand">Bild folgt</span>
             )}

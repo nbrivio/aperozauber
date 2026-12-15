@@ -1,8 +1,8 @@
 ---
 titel: "Apéro für Familienfest und Taufe. *Alle am Tisch*"
 etikett: "Für Familienfeste und Taufen"
-seitentitel: "Apéro für Familienfest und Taufe"
-beschreibung: "Apéroplatten für Familienfest, Taufe und andere Feiern im Kreis der Familie. Von Hand gestaltet in Villmergen, in drei Grössen."
+seitentitel: "Apéro für Familienfest und Taufe: Platten ab {ab}"
+beschreibung: "Familienfest oder Taufe? Ich bereite den Apéro vor, du bist bei deinen Gästen. Apéroplatten ab {ab} aus Villmergen, zum Abholen oder geliefert."
 lead: "Ich liebe es, Familienfeste zu feiern. Für eures bereite ich den Apéro vor, damit niemand aus der Familie den halben Tag in der Küche steht."
 kurz: "Familienfest"
 knopf: "Apéro fürs Familienfest anfragen"

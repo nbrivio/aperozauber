@@ -14,7 +14,8 @@ meldungen:
   gesendet: "Danke für deine Anfrage. Ich melde mich bei dir."
   mailprogramm: "Dein Mailprogramm hat sich mit der Anfrage geöffnet. Abgeschickt ist sie erst, wenn du dort auf Senden drückst."
   unterwegs: "Deine Anfrage ist unterwegs zu mir."
-  fehler: "Das hat leider nicht geklappt. Deine Angaben sind noch da. Versuch es nochmals oder schreib mir an anfrage@aperozauber.ch."
+  fehler: "Das hat leider nicht geklappt. Deine Angaben sind noch da. Versuch es nochmals, schick mir die Anfrage per WhatsApp oder per Mail:"
+  perMail: "Anfrage im Mailprogramm öffnen"
   kontaktFehlt: "Damit ich dir antworten kann, brauche ich deinen Namen und eine E-Mail-Adresse oder Telefonnummer."
 freigegeben: true
 ---
