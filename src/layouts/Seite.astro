@@ -71,7 +71,7 @@ const graph = {
       image: betriebsbild,
       priceRange: `ab CHF ${ab.preis}`,
       currenciesAccepted: 'CHF',
-      areaServed: ['Freiamt', 'Wohlen AG', 'Bremgarten AG', 'Muri AG', 'Lenzburg'].map((name) => ({ '@type': 'Place', name })),
+      areaServed: ['Villmergen', 'Freiamt', 'Wohlen AG', 'Bremgarten AG', 'Muri AG', 'Lenzburg'].map((name) => ({ '@type': 'Place', name })),
       name: betrieb.name,
       // So suchen viele: ohne Vornamen, mit und ohne Akzent.
       alternateName: betrieb.kurznamen,
@@ -82,11 +82,13 @@ const graph = {
       telephone: betrieb.telefon.replaceAll(' ', ''),
       logo: new URL(pfad('/apple-touch-icon.png'), Astro.site).href,
       founder: { '@type': 'Person', name: betrieb.inhaberin },
+      // Ohne Strasse, gleich wie im Google-Unternehmensprofil, das die Adresse ausblendet (Entscheid 15.12.2026).
+      // Das Impressum nennt sie weiterhin.
       address: {
         '@type': 'PostalAddress',
-        streetAddress: betrieb.strasse,
         postalCode: betrieb.plz,
         addressLocality: betrieb.ort,
+        addressRegion: 'AG',
         addressCountry: betrieb.land,
       },
       sameAs: [betrieb.instagram],
