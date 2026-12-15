@@ -3,6 +3,25 @@
 
 const wurzel = document.documentElement;
 
+// Woher der Besuch kam, für die Auswertung der Anfragen: erste Seite, verweisende Website und UTM-Angaben.
+// Nur für diesen Tab gemerkt (sessionStorage, kein Cookie), gesendet nur mit einer Anfrage.
+const HERKUNFT = 'apz-herkunft';
+function herkunft() {
+  try {
+    const gemerkt = sessionStorage.getItem(HERKUNFT);
+    if (gemerkt) return JSON.parse(gemerkt);
+    const h = { einstieg: location.pathname };
+    const verweis = document.referrer && new URL(document.referrer).hostname;
+    if (verweis && verweis !== location.hostname) h.verweis = verweis;
+    for (const [name, wert] of new URLSearchParams(location.search)) if (name.startsWith('utm_')) h[name] = wert.slice(0, 100);
+    sessionStorage.setItem(HERKUNFT, JSON.stringify(h));
+    return h;
+  } catch {
+    return {};
+  }
+}
+const besuch = herkunft();
+
 function anfrage() {
   const formular = document.querySelector('[data-anfrage]');
   const fenster = document.querySelector('[data-fenster]');
@@ -102,7 +121,7 @@ function anfrage() {
       const antwort = await fetch(ziel, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...a, nachricht: text, website: feld('website'), dauer: Date.now() - geladen }),
+        body: JSON.stringify({ ...a, nachricht: text, herkunft: besuch, website: feld('website'), dauer: Date.now() - geladen }),
         // Hängt die Verbindung, soll niemand ewig warten: nach 15 Sekunden gilt es als Fehler.
         signal: AbortSignal.timeout(15000),
       });

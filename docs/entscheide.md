@@ -169,3 +169,11 @@ Umsetzung der Massnahmen, die innerhalb von GitHub Pages möglich sind. Der Umzu
 - **Interne Links (M17):** Jede Kreationsseite zeigt die Themenseiten, auf denen sie empfohlen wird.
 - **Tabelle `zugriffe`:** ist kein Besucherzähler, sondern die Mengenbegrenzung des Formulars. Sie wird nach 24 Stunden geleert und ist deshalb meist leer. Für die Messung (M2) braucht es einen eigenen Weg.
 - **Bing und IndexNow (M16):** bleiben weg, Entscheid vom 2.12.2026.
+
+## Entscheide zur Search-Console-Analyse (16.12.2026)
+
+- **E2 Adresse:** Die strukturierten Daten nennen nur noch PLZ, Ort und Kanton, keine Strasse, gleich wie das Google-Unternehmensprofil. Impressum und Datenschutz nennen die Adresse weiterhin.
+- **E3 Messung:** Jede Anfrage über das Formular bringt die Herkunft des Besuchs mit: erste Seite, Name der verweisenden Website, UTM-Angaben. Der Browser merkt sie sich nur im Tab (`sessionStorage`), kein Cookie, kein Analyse-Werkzeug. Gespeichert in `anfragen.daten.herkunft`, dazu eine Zeile «Gefunden über» in der Mitteilung an Sibylle. Datenschutz ergänzt.
+- **E4 Bewertungen:** keine eigenen Bewertungen. `review` und `aggregateRating` bleiben weg.
+- **E5 Neue Seiten:** `/apero/villmergen/`, `/apero/hochzeitsapero/`, `/apero/apero-riche/`.
+- **E6 Versand:** Chutney und Feigensenf gibt es nur zum Abholen.
