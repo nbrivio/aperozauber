@@ -39,7 +39,7 @@ export async function GET({ site }) {
     '',
     `- E-Mail: ${betrieb.email}`,
     `- Telefon: ${betrieb.telefon}`,
-    `- Adresse: ${betrieb.strasse}, ${betrieb.plz} ${betrieb.ort}, Schweiz`,
+    `- Ort: ${betrieb.plz} ${betrieb.ort} AG, Schweiz (Abholung nach Vereinbarung)`,
     `- Instagram: ${betrieb.instagram}`,
     '',
     '## Werkzeuge im Browser (WebMCP)',
