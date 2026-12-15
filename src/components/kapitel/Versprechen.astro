@@ -1,6 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content';
-import { Picture } from 'astro:assets';
+import Foto from '../Foto.astro';
 import { titelAlsHtml } from '../../inhalt/titel.js';
 
 const text = await getEntry('texte', 'versprechen');
@@ -15,7 +15,7 @@ const t = text.data;
     {
       t.bild && (
         <div class="gesicht">
-          <Picture src={t.bild} alt={t.bildAlt} formats={['avif', 'webp']} widths={[320, 640]} sizes="(max-width: 900px) 200px, 320px" loading="lazy" />
+          <Foto src={t.bild} alt={t.bildAlt} formats={['avif', 'webp']} widths={[320, 640]} sizes="(max-width: 900px) 200px, 320px" loading="lazy" />
         </div>
       )
     }

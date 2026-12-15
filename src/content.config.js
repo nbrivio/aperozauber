@@ -23,7 +23,9 @@ const kreationen = defineCollection({
         art: z.enum(['kreation', 'beilage']),
         reihenfolge: z.number().int(),
         notiz: z.string().min(1).optional(),
-        // Beschreibung für Suchmaschinen und geteilte Links.
+        // Titel und Beschreibung für Suchmaschinen und geteilte Links. {preis} wird beim Bau durch die
+        // Preiszeile ersetzt («ab CHF 100», «CHF 6.50 pro Glas»), damit der Preis nie veraltet.
+        seitentitel: z.string().min(10).max(60).optional(),
         beschreibung: z.string().min(50).max(160).optional(),
         groessen: z.array(groesse).default([]),
         stueckpreis: z.number().positive().optional(),

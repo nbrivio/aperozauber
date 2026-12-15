@@ -4,7 +4,7 @@
 // Gefunden wird sie über die Suche. Damit Google sie crawlt, verweisen der Fuss jeder Seite,
 // /firmenapero/ (Firmenanlässe) und die verwandten Themenseiten hierher (Entscheid 1.12.2026).
 import { getCollection, getEntry, render } from 'astro:content';
-import { Picture } from 'astro:assets';
+import Foto from '../../components/Foto.astro';
 import Seite from '../../layouts/Seite.astro';
 import Titelblatt from '../../components/Titelblatt.astro';
 import { pfad } from '../../inhalt/pfad.js';
@@ -81,7 +81,7 @@ const fragen = {
     {frist && <p class="frist">{frist}</p>}
     <a class="knopf" href="#anfrage">{a.knopf}</a>
     <div class="bild" slot="bild">
-      <Picture src={a.bild} alt={a.bildAlt} formats={['avif', 'webp']} widths={[520, 760]} sizes="(max-width: 560px) 90vw, 520px" loading="eager" fetchpriority="high" />
+      <Foto src={a.bild} alt={a.bildAlt} formats={['avif', 'webp']} widths={[520, 760]} sizes="(max-width: 560px) 90vw, 520px" loading="eager" fetchpriority="high" />
     </div>
   </Titelblatt>
 
@@ -89,7 +89,7 @@ const fragen = {
     <h2 class="verborgen" id="anlass-moment">{a.kurz}: worum es geht</h2>
     <div class="innen">
       <div class="moment__bilder">
-        {a.bilder.map((b) => <Picture src={b.bild} alt={b.bildAlt} formats={['avif', 'webp']} widths={[360, 640]} sizes="(max-width: 900px) 60vw, 380px" loading="lazy" />)}
+        {a.bilder.map((b) => <Foto src={b.bild} alt={b.bildAlt} formats={['avif', 'webp']} widths={[360, 640]} sizes="(max-width: 900px) 60vw, 380px" loading="lazy" />)}
       </div>
       <div class="moment__text gross"><Content /></div>
     </div>
@@ -104,7 +104,7 @@ const fragen = {
         karten.map(({ id, k, Content: Text }) => (
           <article class="karte">
             <div class:list={['bild', k.bild ? null : `ton-${k.ton}`]}>
-              {k.bild ? <Picture src={k.bild} alt={k.bildAlt} formats={['avif', 'webp']} widths={[330, 660]} sizes="(max-width: 640px) 90vw, 330px" loading="lazy" /> : <span class="hand">Bild folgt</span>}
+              {k.bild ? <Foto src={k.bild} alt={k.bildAlt} formats={['avif', 'webp']} widths={[330, 660]} sizes="(max-width: 640px) 90vw, 330px" loading="lazy" /> : <span class="hand">Bild folgt</span>}
             </div>
             <div class="inhalt">
               <h3><a href={pfad(`/angebot/${id}/`)}>{k.name}</a></h3>

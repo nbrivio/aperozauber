@@ -1,6 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content';
-import { Picture } from 'astro:assets';
+import Foto from '../components/Foto.astro';
 import Seite from '../layouts/Seite.astro';
 import Titelblatt from '../components/Titelblatt.astro';
 import Galerie from '../components/Galerie.astro';
@@ -25,7 +25,7 @@ const person = {
     <div class="prosa ueber"><Content /></div>
     <a class="knopf" href="#anfrage">Apéro anfragen</a>
     <div class="bild" slot="bild">
-      <Picture src={s.bild} alt={s.bildAlt} formats={['avif', 'webp']} widths={[448, 896]} sizes="(max-width: 560px) 90vw, 520px" loading="eager" />
+      <Foto src={s.bild} alt={s.bildAlt} formats={['avif', 'webp']} widths={[448, 896]} sizes="(max-width: 560px) 90vw, 520px" loading="eager" />
     </div>
   </Titelblatt>
 

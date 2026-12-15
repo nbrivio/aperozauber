@@ -154,3 +154,18 @@ Umsetzung eines Audits zur Lesbarkeit für KI-Assistenten und Suche. Kein neuer 
 - **Markdown-Fassungen:** `/angebot.md`, `/preise.md`, `/firmenapero.md` und `/info.md`, beim Bau erzeugt. Die HTML-Seiten verweisen im Kopf darauf, jede Seite zusätzlich auf `/llms.txt`.
 - **robots.txt:** Auf der richtigen Adresse sind Suchdienste und Assistenten zusätzlich namentlich willkommen (Liste in `src/inhalt/crawler.js`). Die Testadresse bleibt gesperrt. Die Vermerk-Prüfung lässt genau diese offiziellen Kennungen zu.
 - **Bewusst nicht:** Ein Formular als aufrufbares Werkzeug für Assistenten lohnt sich erst, wenn die Anfrage serverseitig entgegengenommen wird.
+
+## Search-Console-Analyse (15.12.2026)
+
+Umsetzung der Massnahmen, die innerhalb von GitHub Pages möglich sind. Der Umzug auf eine andere Plattform (M7), echte 301 und Sicherheitsheader als HTTP-Kopfzeilen bleiben offen, solange es keine Lösung mit Edge-Regeln gibt.
+
+- **Bilder für den Crawler (M14):** Das Ersatzbild im `<img>` jeder `<picture>` war das Original als PNG, bis 7 MB je Bild. Browser laden es nie, der Bild-Crawler von Google schon: daher rund 1 MB je Crawl-Anfrage. Alle Fotos laufen jetzt über `src/components/Foto.astro`: Ersatzbild als JPEG, höchstens so breit wie die grösste Stufe. Der Ordner `_astro` schrumpft von 427 MB auf 40 MB.
+- **Bild-Sitemap (M14):** `sitemap-0.xml` nennt je Seite die Fotos mit Alt-Text aus dem Hauptinhalt.
+- **Favicon (M1):** Das bisherige Favicon war schon eine echte PNG-Datei (96 × 96), kein Data-URI. Neu dazu `/favicon.ico` (16, 32, 48) und `/favicon-192.png`, gerechnet von `npm run markenbilder`.
+- **Manifest und security.txt (M18):** `/manifest.webmanifest` ohne Service Worker, `/.well-known/security.txt` mit Ablaufdatum ein Jahr nach dem Bau.
+- **Suchtitel (M4):** Startseite unter 60 Zeichen, «Apéroplatten bestellen» vorne. Kreationen tragen eigene `seitentitel` und `beschreibung`, `{preis}` wird beim Bau aus derselben Datei eingesetzt. Abschiedsapéro spricht die Person an, die organisiert (Menge, Zusammenlegen, Preis), Familienfest und `/angebot/` tragen den Einstiegspreis. Fehler behoben: Die automatische Beschreibung strich bei kurzen Texten das letzte Wort («… im.»).
+- **Anfrage (M3):** Klappt der Versand nicht oder hängt er länger als 15 Sekunden, steht unter der Meldung ein Verweis, der das Mailprogramm mit derselben Anfrage öffnet. WhatsApp steht wie bisher daneben.
+- **Ladezeit (M15):** Die Laborprüfung mit Budgets gab es schon für die Startseite. Sie misst jetzt auch `/apero/abschiedsapero/` und `/angebot/bergzauber/`.
+- **Interne Links (M17):** Jede Kreationsseite zeigt die Themenseiten, auf denen sie empfohlen wird.
+- **Tabelle `zugriffe`:** ist kein Besucherzähler, sondern die Mengenbegrenzung des Formulars. Sie wird nach 24 Stunden geleert und ist deshalb meist leer. Für die Messung (M2) braucht es einen eigenen Weg.
+- **Bing und IndexNow (M16):** bleiben weg, Entscheid vom 2.12.2026.

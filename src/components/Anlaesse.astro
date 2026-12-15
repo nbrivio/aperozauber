@@ -1,7 +1,7 @@
 ---
 // Bildkacheln zu Themenseiten: auf /firmenapero/ die Firmenanlässe, auf jeder Themenseite die verwandten.
 // Ein Bild und ein Wort je Anlass, kein Text: das Bild verkauft, der Klick führt zur Seite.
-import { Picture } from 'astro:assets';
+import Foto from './Foto.astro';
 import { pfad } from '../inhalt/pfad.js';
 import { anlassname } from '../inhalt/anlassname.js';
 
@@ -18,7 +18,7 @@ const { anlaesse, titel, id } = Astro.props;
         <li>
           <a href={pfad(`/apero/${a.id}/`)}>
             <span class="anlaesse__bild">
-              <Picture src={a.data.bild} alt="" formats={['avif', 'webp']} widths={[260, 520]} sizes="260px" loading="lazy" />
+              <Foto src={a.data.bild} alt="" formats={['avif', 'webp']} widths={[260, 520]} sizes="260px" loading="lazy" />
             </span>
             <span class="anlaesse__name">{anlassname(a)}</span>
           </a>

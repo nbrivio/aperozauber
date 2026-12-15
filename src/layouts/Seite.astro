@@ -142,8 +142,11 @@ const graph = {
     <link rel="canonical" href={adresse} />
     <meta name="theme-color" content="#f6f3ec" />
     <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href={pfad('/favicon.ico')} sizes="48x48" />
     <link rel="icon" href={pfad('/favicon.png')} type="image/png" sizes="96x96" />
+    <link rel="icon" href={pfad('/favicon-192.png')} type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href={pfad('/apple-touch-icon.png')} />
+    <link rel="manifest" href={pfad('/manifest.webmanifest')} />
     <link rel="alternate" type="text/plain" href={pfad('/llms.txt')} title="llms.txt" />
     {markdown && <link rel="alternate" type="text/markdown" href={pfad(markdown)} />}
     <link rel="preload" href={schriftTitel} as="font" type="font/woff2" crossorigin />

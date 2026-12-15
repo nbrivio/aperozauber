@@ -1,12 +1,12 @@
 ---
 // Sechs Bilder als Fläche: das erste gross, die anderen daneben und darunter.
-import { Picture } from 'astro:assets';
+import Foto from './Foto.astro';
 
 const { bilder } = Astro.props;
 ---
 
 <div class="galerie">
-  {bilder.map((b) => <Picture src={b.bild} alt={b.bildAlt} formats={['avif', 'webp']} widths={[360, 640, 900]} sizes="(max-width: 800px) 46vw, (max-width: 1400px) 30vw, 440px" loading="lazy" />)}
+  {bilder.map((b) => <Foto src={b.bild} alt={b.bildAlt} formats={['avif', 'webp']} widths={[360, 640, 900]} sizes="(max-width: 800px) 46vw, (max-width: 1400px) 30vw, 440px" loading="lazy" />)}
 </div>
 
 <style>

@@ -1,0 +1,12 @@
+---
+// Ein Foto in AVIF und WebP, wie bisher mit <Picture>. Dazu zwei Grenzen für das Ersatzbild im <img>:
+// Es ist ein JPEG statt eines PNG und höchstens so breit wie die grösste Stufe aus «widths».
+// Ohne diese Angaben setzt Astro das Original als PNG ein (bis 7 MB je Bild). Browser laden es nie,
+// weil sie AVIF oder WebP nehmen, aber der Bild-Crawler von Google holt genau diese Datei.
+import { Picture } from 'astro:assets';
+
+const { src, widths, ...rest } = Astro.props;
+const breiteste = Math.min(Math.max(...widths), src.width);
+---
+
+<Picture src={src} widths={widths} width={breiteste} formats={['avif', 'webp']} fallbackFormat="jpeg" {...rest} />

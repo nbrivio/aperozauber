@@ -1,16 +1,17 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
-import { Picture } from 'astro:assets';
+import Foto from '../../components/Foto.astro';
 import Seite from '../../layouts/Seite.astro';
 import Titelblatt from '../../components/Titelblatt.astro';
-import { betrieb } from '../../inhalt/betrieb.js';
 import { pfad } from '../../inhalt/pfad.js';
 import Preise from '../../components/Preise.astro';
+import { einstieg } from '../../inhalt/preis.js';
 
 const t = (await getEntry('texte', 'angebot')).data;
 const kreationen = (await getCollection('kreationen')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
 const karten = await Promise.all(kreationen.map(async (k) => ({ id: k.id, k: k.data, Content: (await render(k)).Content })));
 const krumen = [['Kreationen', '/angebot/']];
+const ab = einstieg(kreationen);
 const liste = {
   '@type': 'ItemList',
   '@id': `${new URL(pfad('/angebot/'), Astro.site).href}#liste`,
@@ -19,8 +20,8 @@ const liste = {
 ---
 
 <Seite
-  titel={`Apéroplatten und Apéro-Kreationen aus ${betrieb.ort}`}
-  beschreibung="Bergzauber, Waldmeister, Antipastizauber und Früchtezauber in drei Grössen, dazu selbstgebackenes Brot, Chutney und Feigensenf. Mit Preisen."
+  titel={`Apéroplatten bestellen: alle Kreationen ab CHF ${ab.preis}`}
+  beschreibung={`Bergzauber, Waldmeister, Antipastizauber und Früchtezauber für 4 bis 16 Personen, ab CHF ${ab.preis}. Dazu Brot, Chutney und Feigensenf. Alle Preise, direkt anfragen.`}
   pfad={krumen}
   daten={[liste]}
   markdown="/angebot.md"
@@ -36,7 +37,7 @@ const liste = {
       karten.map(({ id, k, Content }) => (
         <article class="karte">
           <div class:list={['bild', k.bild ? null : `ton-${k.ton}`]}>
-            {k.bild ? <Picture src={k.bild} alt={k.bildAlt} formats={['avif', 'webp']} widths={[330, 660]} sizes="(max-width: 640px) 90vw, 330px" loading="lazy" /> : <span class="hand">Bild folgt</span>}
+            {k.bild ? <Foto src={k.bild} alt={k.bildAlt} formats={['avif', 'webp']} widths={[330, 660]} sizes="(max-width: 640px) 90vw, 330px" loading="lazy" /> : <span class="hand">Bild folgt</span>}
           </div>
           <div class="inhalt">
             <h2><a href={pfad(`/angebot/${id}/`)}>{k.name}</a></h2>

@@ -2,7 +2,7 @@
 titel: "Ich bin nicht irgendein Catering. *Ich bin Sibylle*"
 etikett: "Über mich"
 seitentitel: "Über mich: Sibylle Brivio"
-beschreibung: "Sibylle Brivio aus Villmergen gestaltet Apéro-Kreationen von Hand. Wer hinter dem Apérozauber steht."
+beschreibung: "Ich bin Sibylle Brivio und gestalte in Villmergen Apéro-Kreationen von Hand. Wer hinter dem Apérozauber steht und warum mir jedes Detail am Herzen liegt."
 bild: ../../src/assets/bilder/sibylle-terrasse.webp
 bildAlt: "Sibylle steht lachend mit einem Glas in der Hand auf einem Kiesplatz vor einem alten Haus"
 galerie:

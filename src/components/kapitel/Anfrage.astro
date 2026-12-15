@@ -3,7 +3,7 @@
 // Mit Skript zieht es ins Bestellfenster um, das die Blase und jeder Knopf «anfragen» öffnet.
 // Ist ein Empfänger gesetzt (SITE_ANFRAGE_ZIEL), geht die Anfrage direkt dorthin.
 import { getCollection, getEntry, render } from 'astro:content';
-import { Picture } from 'astro:assets';
+import Foto from '../Foto.astro';
 import { titelAlsHtml } from '../../inhalt/titel.js';
 import { mengenwort, preiszeile, preisJeGroesse } from '../../inhalt/preis.js';
 import { betrieb, whatsapp } from '../../inhalt/betrieb.js';
@@ -63,7 +63,7 @@ const katalog = kreationen.map(({ id, body, data: k }) => ({
               kreationen.map(({ id, data: k }) => (
                 <div class:list={['posten', `posten--${k.art}`]} role="group" aria-label={k.name} data-posten={id}>
                   <div class:list={['rund', k.bild ? null : `ton-${k.ton}`]}>
-                    {k.bild && <Picture src={k.bild} alt="" formats={['avif', 'webp']} widths={[60, 120, 180]} sizes="60px" loading="lazy" />}
+                    {k.bild && <Foto src={k.bild} alt="" formats={['avif', 'webp']} widths={[60, 120, 180]} sizes="60px" loading="lazy" />}
                   </div>
                   <div class="name">
                     <b>{k.name}</b>

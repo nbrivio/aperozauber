@@ -1,12 +1,13 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
-import { Picture } from 'astro:assets';
+import Foto from '../../components/Foto.astro';
 import Seite from '../../layouts/Seite.astro';
 import Titelblatt from '../../components/Titelblatt.astro';
 import { betrieb } from '../../inhalt/betrieb.js';
 import { pfad } from '../../inhalt/pfad.js';
 import { preiszeile, vonHand, richtpreis } from '../../inhalt/preis.js';
 import { angebote } from '../../inhalt/angebote.js';
+import Anlaesse from '../../components/Anlaesse.astro';
 
 export async function getStaticPaths() {
   const alle = (await getCollection('kreationen')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
@@ -19,10 +20,22 @@ const { Content } = await render(kreation);
 const info = (await getEntry('seiten', 'info')).data;
 const allergien = info.fragen.find((f) => f.frage.includes('Allergien'));
 const krumen = [['Kreationen', '/angebot/'], [k.name, `/angebot/${kreation.id}/`]];
+// Themenseiten, auf denen diese Kreation empfohlen wird. Ortsseiten nicht, sie zeigen alle.
+const anlaesse = (await getCollection('anlaesse'))
+  .filter((a) => !a.data.ort && a.data.kreationen.includes(kreation.id))
+  .sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
 const adresse = new URL(pfad(`/angebot/${kreation.id}/`), Astro.site).href;
 const anfang = new URL(pfad('/'), Astro.site).href;
 const text = kreation.body.trim();
-const beschreibung = k.beschreibung ?? `${k.name} von ${betrieb.name} aus ${betrieb.ort}: ${text}`.slice(0, 157).replace(/[\s,.:]+\S*$/, '') + '.';
+// Ohne eigene Beschreibung: Name, Herkunft und Text, gekürzt nur dann, wenn er zu lang ist.
+// Vorher fiel auch bei kurzen Texten das letzte Wort weg («… im.»).
+const ersatz = `${k.name} von ${betrieb.name} aus ${betrieb.ort}: ${text}`;
+const gekuerzt = ersatz.length <= 160 ? ersatz : `${ersatz.slice(0, 157).replace(/[\s,.:]+\S*$/, '')}.`;
+const preis = preiszeile(k).replaceAll('\u00a0', ' ');
+const mitPreis = (wert) => wert?.replaceAll('{preis}', preis);
+const beschreibung = mitPreis(k.beschreibung) ?? gekuerzt;
+const seitentitel = mitPreis(k.seitentitel) ?? (k.art === 'kreation' ? `${k.name}: Apéroplatte für 4 bis 16 Personen` : `${k.name}, selbst gemacht`);
+if (beschreibung.length > 160) throw new Error(`Beschreibung von ${k.name} ist mit Preis zu lang (${beschreibung.length} Zeichen).`);
 
 const produkt = {
   '@type': 'Product',
@@ -37,13 +50,13 @@ const produkt = {
 };
 ---
 
-<Seite titel={k.art === 'kreation' ? `${k.name}: Apéroplatte für 4 bis 16 Personen` : `${k.name}, selbst gemacht`} beschreibung={beschreibung} pfad={krumen} daten={[produkt]} bild={k.bild} bildAlt={k.bildAlt}>
+<Seite titel={seitentitel} beschreibung={beschreibung} pfad={krumen} daten={[produkt]} bild={k.bild} bildAlt={k.bildAlt}>
   <Titelblatt krumen={krumen} etikett={k.art === 'kreation' ? 'Kreation' : 'Beilage'} titel={k.name} bild>
     {k.notiz && <span class="notiz">{k.notiz}</span>}
     <div class="gross"><Content /></div>
     <a class="knopf" href="#anfrage" data-kreation={kreation.id}>{k.name} anfragen</a>
     <div class:list={['bild', k.bild ? null : `ton-${k.ton}`]} slot="bild">
-      {k.bild ? <Picture src={k.bild} alt={k.bildAlt} formats={['avif', 'webp']} widths={[520, 760]} sizes="(max-width: 560px) 90vw, 520px" loading="eager" /> : <span class="hand">Bild folgt</span>}
+      {k.bild ? <Foto src={k.bild} alt={k.bildAlt} formats={['avif', 'webp']} widths={[520, 760]} sizes="(max-width: 560px) 90vw, 520px" loading="eager" /> : <span class="hand">Bild folgt</span>}
     </div>
   </Titelblatt>
 
@@ -79,4 +92,6 @@ const produkt = {
       </ul>
     </div>
   </section>
+
+  {anlaesse.length > 0 && <Anlaesse anlaesse={anlaesse} titel={`${k.name} für diese Anlässe`} id="kreation-anlaesse" />}
 </Seite>
