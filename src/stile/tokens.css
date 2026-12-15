@@ -32,6 +32,9 @@
   --az-space-unit: 0.5rem;
   /* Ein Rand und eine Breite für alles: Kopf, Titel und Text teilen dieselbe linke Kante. */
   --rand: clamp(1.25rem, 0.2rem + 4.6vw, 4.5rem);
+  /* Linke Kante des Inhalts für Elemente, die über die ganze Breite laufen (Schienen, Titel darüber).
+     Prozent statt vw: so zählt die Bildlaufleiste nicht mit und die Kante trifft die zentrierte .innen genau. */
+  --kante: max(var(--rand), (100% - var(--az-content-width)) / 2);
   --az-content-width: 82.5rem; /* 1320 Pixel */
   --spalte: calc((min(100vw, var(--az-content-width) + 2 * var(--rand)) - 2 * var(--rand) - 11 * 1.5rem) / 12);
   --az-radius-small: 4px;

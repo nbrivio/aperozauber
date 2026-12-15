@@ -32,8 +32,9 @@ const { anlaesse, titel, id } = Astro.props;
   .abschnitt--anlaesse {
     padding-inline: 0;
   }
+  /* Titel und Linie stehen auf derselben Kante wie die übrigen Abschnitte und die Kacheln darunter. */
   .abschnitt--anlaesse .innen {
-    margin: 0 var(--rand) 22px;
+    margin: 0 var(--kante) 22px;
   }
   @media (min-width: 900px) {
     .abschnitt--anlaesse h2 {
