@@ -5,6 +5,7 @@ reihenfolge: 5
 stueckpreis: 6
 notiz: "frisch aus dem Ofen"
 einheit: Brot
+seitentitel: "Brot zum Apéro: selbst gebacken in Villmergen"
 bild: ../../src/assets/bilder/brot.webp
 bildAlt: "Zwei selbstgebackene Brote in einem geflochtenen Korb mit Blumen auf einer Wiese"
 bestaetigt: true
