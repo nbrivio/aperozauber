@@ -13,6 +13,12 @@ const attribut = (tag, name) => {
   const treffer = tag.match(new RegExp(`\\s${name}(?:="([^"]*)")?(?=[\\s>])`));
   return treffer ? (treffer[1] ?? '') : undefined;
 };
+// Löst die Zeichenreferenzen im HTML auf, damit Längen so gezählt werden, wie man sie liest.
+const zeichen = (text) =>
+  text
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const vorhanden = (pfad) => access(pfad).then(() => true, () => false);
 
 for (const datei of seiten) {
@@ -31,6 +37,9 @@ for (const datei of seiten) {
   // Kopfangaben
   if (!/<html lang="de-CH">/.test(html)) b.melde(ort, 'lang="de-CH" fehlt');
   if (!/<title>[^<]{10,}<\/title>/.test(kopf)) b.melde(ort, 'Titel fehlt oder ist zu kurz');
+  // Gezählt wird der fertige Titel, so wie ihn die Suche sieht: mit Preis und Marke.
+  const titel = zeichen(kopf.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+  if (titel.length > 60) b.melde(ort, `Titel hat ${titel.length} Zeichen, höchstens 60: «${titel}»`);
   const beschreibung = meta('description');
   if (!beschreibung) b.melde(ort, 'Beschreibung fehlt');
   else if (beschreibung.length > 160) b.melde(ort, `Beschreibung hat ${beschreibung.length} Zeichen`);
@@ -142,5 +151,12 @@ if (verlauf) {
   }
 }
 if (!(await vorhanden('dist/robots.txt'))) b.melde('robots.txt', 'fehlt');
+// security.txt liegt im versteckten Ordner .well-known. Die Übergabe an GitHub Pages lässt solche Ordner
+// ohne include-hidden-files weg, dann liefert die Adresse live 404, obwohl die Datei gebaut wurde.
+if (!(await vorhanden('dist/.well-known/security.txt'))) b.melde('.well-known/security.txt', 'fehlt im Bau');
+const ablauf = await readFile('.github/workflows/seite.yml', 'utf8');
+if (!/upload-pages-artifact@[\s\S]*?include-hidden-files:\s*true/.test(ablauf)) {
+  b.melde('.github/workflows/seite.yml', 'Übergabe ohne include-hidden-files: true, security.txt fehlt dann live');
+}
 
 b.schliesse(`${seiten.length} Seiten`);
