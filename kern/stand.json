@@ -2,7 +2,7 @@
   "fassung": "1.1.0",
   "dateien": {
     ".github/dependabot.yml": "719adf016c94fb318e33a6a535311e3f8c03146c73f4e83545d7802dcc3ecc04",
-    ".github/workflows/seite.yml": "6fe16718f39a563652c16ed0deae6255470175d8bb1eeb6c3bed31125da7232c",
+    ".github/workflows/seite.yml": "329d73f62fa5d9fe201b6fa28233f6f5c7d3be020c40ca87bbc319562c6cf9bb",
     ".htmlvalidate.json": "3de7efd7ad48bbbed2a0a98195f1a6339392db36f0d191c2c5b0764275433e4e",
     ".npmrc": "be85cc462e740587626bbcbb1c3ed1c40b26e62ec072e8cbd2768f23915c28e6",
     ".nvmrc": "0c4bf84f9bedd485b2c4eac05f59e35addc86ce7dbf0d90435528e04384c6314",
