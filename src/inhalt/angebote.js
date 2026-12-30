@@ -1,6 +1,6 @@
 // Angebote als strukturierte Daten, aus denselben Inhaltsdateien wie Karten, Preisseite und Anfrage.
 // Eine Preisänderung in inhalt/kreationen/ ändert damit auch jedes Markup.
-import { pfad } from './pfad.js';
+import { pfad } from '../../kern/pfad.js';
 import { sortiert } from './preis.js';
 
 const verbindlich = 'Richtpreis, verbindlich mit der Bestätigung';

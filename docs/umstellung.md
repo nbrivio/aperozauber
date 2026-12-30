@@ -6,9 +6,9 @@ Ziel: Die neue Seite ersetzt die bisherige (Squarespace) ohne Verlust an Sichtba
 
 - **Hauptadresse www:** Die bisherige Seite war unter `www.aperozauber.ch` indexiert. Canonical, Sitemap, robots.txt, strukturierte Daten und Vorschau-Angaben zeigen im Livebau alle auf www.
 - **Gleiche Pfade:** `/angebot`, `/uebermich`, `/info`, `/impressum` bestehen weiter. Die Auslieferung leitet `/angebot` auf `/angebot/` (mit Schrägstrich) weiter, das Canonical zeigt auf die Schreibweise mit Schrägstrich.
-- **Weiterleitungen:** `/home` → Startseite, `/cart` und `/checkout` → Angebot (siehe `src/inhalt/weiterleitungen.js`). Diese Seiten stehen nicht in der Sitemap und sind für Suchmaschinen als Weiterleitung markiert.
+- **Weiterleitungen:** `/home` → Startseite, `/cart` und `/checkout` → Angebot (siehe `projekt.mjs`). Diese Seiten stehen nicht in der Sitemap und sind für Suchmaschinen als Weiterleitung markiert.
 - **Alter Sitemap-Pfad:** `/sitemap.xml` liefert dieselbe Sitemap wie `/sitemap-index.xml`, falls die alte Adresse irgendwo eingereicht ist.
-- **Trockenlauf:** Bei jedem Push baut ein eigener Job die Seite mit den Einstellungen der richtigen Adresse und lässt alle Prüfungen laufen, inklusive `pruefen:umstellung` (alle bisherigen Adressen kommen an, kein Verweis auf die Testadresse, richtiges Canonical, Sitemap, keine versehentliche Sperre).
+- **Trockenlauf:** Solange die Seite auf der Testadresse steht, baut bei jedem Push ein eigener Job die Seite mit den Einstellungen der richtigen Adresse und lässt alle Prüfungen laufen. Seit dem Livegang tut das der Hauptlauf selbst, inklusive `pruefen:umstellung` (alle bisherigen Adressen kommen an, kein Verweis auf die Testadresse, richtiges Canonical, Sitemap, keine versehentliche Sperre).
 - **Preise, Überschriften, Beschreibungen:** Die Preise stimmen mit der bisherigen Seite überein. Die Seitentitel sind neu geschrieben und auf die Suche ausgerichtet.
 
 ## Ist-Stand der DNS-Zone bei Hostpoint (16.11.2026)

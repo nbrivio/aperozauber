@@ -2,7 +2,7 @@
 // Jeder Satz stammt aus denselben Inhaltsdateien wie die HTML-Seite, nichts wird doppelt gepflegt.
 import { getCollection, getEntry } from 'astro:content';
 import { betrieb } from './betrieb.js';
-import { pfad } from './pfad.js';
+import { pfad } from '../../kern/pfad.js';
 import { preiszeile, vonHand, richtpreis, fragenZuPreisen, sortiert } from './preis.js';
 
 const klar = (text) => text.replaceAll(' ', ' ');

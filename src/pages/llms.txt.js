@@ -1,7 +1,7 @@
 // Kurze, sachliche Beschreibung für Assistenten. Alles stammt aus denselben Inhaltsdateien wie die Seiten.
 import { getCollection, getEntry } from 'astro:content';
 import { betrieb } from '../inhalt/betrieb.js';
-import { pfad } from '../inhalt/pfad.js';
+import { pfad } from '../../kern/pfad.js';
 import { preiszeile, einstieg } from '../inhalt/preis.js';
 import { suchtexte } from '../inhalt/anlass.js';
 
@@ -17,7 +17,7 @@ export async function GET({ site }) {
   const zeilen = [
     `# ${betrieb.name}`,
     '',
-    `> ${betrieb.inhaberin} gestaltet in ${betrieb.plz} ${betrieb.ort} (Kanton Aargau, Schweiz) Apéro-Kreationen von Hand, für private Anlässe und Firmen. Apéroplatten gibt es ab CHF ${ab.preis} für ${ab.personen} Personen, in drei Grössen für 4 bis 16 Personen. Abholung in ${betrieb.ort} oder Lieferung gegen Aufpreis, unter anderem nach Wohlen, Bremgarten, Muri und Lenzburg. Bestellt wird per Anfrage, verbindlich wird sie mit der schriftlichen Bestätigung.`,
+    `> ${betrieb.person} gestaltet in ${betrieb.plz} ${betrieb.ort} (Kanton Aargau, Schweiz) Apéro-Kreationen von Hand, für private Anlässe und Firmen. Apéroplatten gibt es ab CHF ${ab.preis} für ${ab.personen} Personen, in drei Grössen für 4 bis 16 Personen. Abholung in ${betrieb.ort} oder Lieferung gegen Aufpreis, unter anderem nach Wohlen, Bremgarten, Muri und Lenzburg. Bestellt wird per Anfrage, verbindlich wird sie mit der schriftlichen Bestätigung.`,
     '',
     '## Kreationen und Beilagen',
     '',

@@ -1,6 +1,6 @@
 // Prüft die Regel für die automatische Bestätigung: 20 Minuten nach der Anfrage, nur zwischen 08:00 und 21:00.
 import { sendezeit } from '../supabase/functions/anfrage/sendezeit.mjs';
-import { bericht } from './dateien.mjs';
+import { bericht } from '../kern/pruefungen/dateien.mjs';
 
 const b = bericht('Sendezeit');
 const lokal = (z) => new Intl.DateTimeFormat('de-CH', { timeZone: 'Europe/Zurich', dateStyle: 'short', timeStyle: 'short' }).format(z);

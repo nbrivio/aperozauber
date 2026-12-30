@@ -1,6 +1,6 @@
 // Prüft die Logik der Anfrage-Funktion: Eingabe, Kontakterkennung, Mailtexte.
 import { pruefeAnfrage, pruefeHerkunft, herkunftsZeile, emailAus, whatsappNummer, vorname, bestaetigungsMail, mitteilungsMail, einzeilig } from '../supabase/functions/anfrage/text.mjs';
-import { bericht } from './dateien.mjs';
+import { bericht } from '../kern/pruefungen/dateien.mjs';
 
 const b = bericht('Anfrage-Funktion');
 const gleich = (ort, ist, soll) => { if (JSON.stringify(ist) !== JSON.stringify(soll)) b.melde(ort, `erwartet ${JSON.stringify(soll)}, erhalten ${JSON.stringify(ist)}`); };

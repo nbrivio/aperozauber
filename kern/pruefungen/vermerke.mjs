@@ -3,19 +3,25 @@
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { dateien, bericht } from './dateien.mjs';
-import { assistenten } from '../src/inhalt/crawler.js';
+import { assistenten } from '../crawler.js';
 
 const verschoben = ['pynhqr', 'naguebcvp', 'pungtcg', 'bcranv', 'pbcvybg', 'zvqwbhearl', 'trarengrq jvgu', 'trarengrq ol', 'pb-nhguberq-ol', 'xv-trarevreg', 'nqbor vyyhfgengbe'];
 const woerter = verschoben.map((w) => w.replace(/[a-z]/g, (z) => String.fromCharCode(((z.charCodeAt(0) - 84) % 26) + 97)));
 const muster = new RegExp(woerter.join('|'), 'i');
-const binaer = /\.(woff2|webp|avif|png|jpe?g|ico)$/;
 // Die offiziellen Kennungen der Crawler in robots.txt sind kein Vermerk. Nur genau diese Wörter fallen weg.
-const kennungen = new RegExp(`(?<![\\w-])(?:${assistenten.map((n) => n.replace(/[-]/g, '\\-')).join('|')})(?![\\w-])`, 'g');
+const kennungen = new RegExp(`(?<![\\w-])(?:${assistenten.map((n) => n.replaceAll('-', '\\-')).join('|')})(?![\\w-])`, 'g');
+const binaer = /\.(woff2|webp|avif|png|jpe?g|ico)$/;
 
 const b = bericht('Werkzeug-Vermerke');
 const git = (...argumente) => execFileSync('git', argumente, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 
-const verfolgt = git('ls-files', '--cached', '--others', '--exclude-standard').split('\n').filter(Boolean);
+// Vor dem ersten «git init» gibt es noch keine Liste verfolgter Dateien. Dann wird nur der gebaute Ordner geprüft.
+let verfolgt = [];
+try {
+  verfolgt = git('ls-files', '--cached', '--others', '--exclude-standard').split('\n').filter(Boolean);
+} catch {
+  console.log('  kein Repository: geprüft wird nur der gebaute Ordner');
+}
 const gebaut = await dateien('dist').catch(() => []);
 
 for (const datei of [...verfolgt, ...gebaut]) {

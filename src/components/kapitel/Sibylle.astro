@@ -2,7 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Foto from '../Foto.astro';
 import { titelAlsHtml } from '../../inhalt/titel.js';
-import { pfad } from '../../inhalt/pfad.js';
+import { pfad } from '../../../kern/pfad.js';
 
 const text = await getEntry('texte', 'sibylle');
 const { Content } = await render(text);

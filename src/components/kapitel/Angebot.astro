@@ -3,7 +3,7 @@ import { getCollection, getEntry, render } from 'astro:content';
 import Foto from '../Foto.astro';
 import { titelAlsHtml } from '../../inhalt/titel.js';
 import Preise from '../Preise.astro';
-import { pfad } from '../../inhalt/pfad.js';
+import { pfad } from '../../../kern/pfad.js';
 
 const t = (await getEntry('texte', 'angebot')).data;
 const kreationen = (await getCollection('kreationen')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);

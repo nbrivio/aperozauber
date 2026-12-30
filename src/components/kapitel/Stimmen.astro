@@ -5,7 +5,7 @@ import { getEntry } from 'astro:content';
 import { stimmen } from '../../inhalt/stimmen.js';
 import Firmenwand from '../Firmenwand.astro';
 import { betrieb } from '../../inhalt/betrieb.js';
-import { istLive } from '../../inhalt/stufe.js';
+import { istLive } from '../../../kern/stufe.js';
 
 const t = (await getEntry('texte', 'stimmen')).data;
 const plaetze = ['Hier steht, was einer Kundin vom Abend geblieben ist.', 'Hier ein Satz aus einem Firmenapéro.', 'Und hier einer von einem Geburtstag.'];

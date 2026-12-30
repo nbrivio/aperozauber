@@ -12,8 +12,10 @@ import standardBild from '../assets/bilder/platte-nelken.webp';
 import { betrieb } from '../inhalt/betrieb.js';
 import { einstieg } from '../inhalt/preis.js';
 import { katalog as angebotskatalog } from '../inhalt/angebote.js';
-import { istLive } from '../inhalt/stufe.js';
-import { pfad } from '../inhalt/pfad.js';
+import Kopfdaten from '../../kern/Kopfdaten.astro';
+import { farbtoken } from '../../kern/kontrast.js';
+import tokens from '../stile/tokens.css?raw';
+import { pfad } from '../../kern/pfad.js';
 import schriftTitel from '../assets/schriften/instrument-serif-latin-400-normal.woff2?url';
 import schriftText from '../assets/schriften/dm-sans-latin-wght-normal.woff2?url';
 import schriftHand from '../assets/schriften/oooh-baby-latin-400-normal.woff2?url';
@@ -38,138 +40,68 @@ const {
   hauptinhalt,
 } = Astro.props;
 
-if (beschreibung.length > 160) {
-  throw new Error(`Beschreibung zu lang (${beschreibung.length} Zeichen): ${Astro.url.pathname}`);
-}
-
 // Google schneidet Titel ab etwa 60 Zeichen ab. Die Marke steht deshalb nur, wo sie Platz hat,
 // sonst in Kurzform. Die Suchbegriffe vorne gehen vor, der Name der Website steht in Google ohnehin darüber.
 // Die Grenze gilt für den fertigen Titel mit Preis und Marke; das Seiten-Gate prüft sie in jeder gebauten Seite.
 const mitMarke = [`${titel} | ${betrieb.name}`, `${titel} | Apérozauber`].find((t) => t.length <= 60);
 const seitentitel = start ? titel : (mitMarke ?? titel);
-const adresse = new URL(Astro.url.pathname, Astro.site).href;
-const anfang = new URL(pfad('/'), Astro.site).href;
 // Vorschaubild für geteilte Links und KI-Suchen: ein eigenes Foto der Seite, sonst eine Platte. Nie das Logo,
 // sonst holen sich Suchdienste fremde Bilder. 1200 × 630 ist das Format, das alle Dienste erwarten.
 const zuschnitt = (quelle) => getImage({ src: quelle, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 82 });
 // Zu kleine Bilder (etwa Hochformate) würden nicht die volle Breite erreichen: dann die Standardplatte.
 const tauglich = bild.width >= 1200 && bild.height >= 630;
-const vorschau = new URL((await zuschnitt(tauglich ? bild : standardBild)).src, Astro.site).href;
+const vorschaubild = (await zuschnitt(tauglich ? bild : standardBild)).src;
 const betriebsbild = new URL((await zuschnitt(standardBild)).src, Astro.site).href;
 const kreationen = await getCollection('kreationen');
 const ab = einstieg(kreationen);
-const finden = istLive && !intern;
 
-// Ein Block je Seite, dieselbe Kennung für dieselbe Sache auf allen Seiten.
-const graph = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'LocalBusiness',
-      '@id': `${anfang}#betrieb`,
-      description: 'Von Hand gestaltete Apéro-Kreationen für private Anlässe und Firmen.',
-      image: betriebsbild,
-      priceRange: `ab CHF ${ab.preis}`,
-      currenciesAccepted: 'CHF',
-      areaServed: ['Villmergen', 'Freiamt', 'Wohlen AG', 'Bremgarten AG', 'Muri AG', 'Lenzburg'].map((name) => ({ '@type': 'Place', name })),
-      name: betrieb.name,
-      // So suchen viele: ohne Vornamen, mit und ohne Akzent.
-      alternateName: betrieb.kurznamen,
-      // Suchdienste und Assistenten lesen hier, wofür die Marke steht.
-      knowsAbout: betrieb.produktbegriffe,
-      url: anfang,
-      email: betrieb.email,
-      telephone: betrieb.telefon.replaceAll(' ', ''),
-      logo: new URL(pfad('/apple-touch-icon.png'), Astro.site).href,
-      founder: { '@type': 'Person', name: betrieb.inhaberin },
-      // Ohne Strasse, gleich wie im Google-Unternehmensprofil, das die Adresse ausblendet (Entscheid 15.12.2026).
-      // Das Impressum nennt sie weiterhin.
-      address: {
-        '@type': 'PostalAddress',
-        postalCode: betrieb.plz,
-        addressLocality: betrieb.ort,
-        addressRegion: 'AG',
-        addressCountry: betrieb.land,
-      },
-      sameAs: [betrieb.instagram],
-      ...(katalog && { hasOfferCatalog: angebotskatalog(kreationen, Astro.site) }),
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${anfang}#website`,
-      url: anfang,
-      name: betrieb.name,
-      alternateName: betrieb.kurznamen,
-      inLanguage: 'de-CH',
-      publisher: { '@id': `${anfang}#betrieb` },
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${adresse}#seite`,
-      url: adresse,
-      name: seitentitel,
-      description: beschreibung,
-      inLanguage: 'de-CH',
-      isPartOf: { '@id': `${anfang}#website` },
-      about: { '@id': `${anfang}#betrieb` },
-      ...(hauptinhalt && { mainEntity: { '@id': hauptinhalt } }),
-      ...(brotkrumen.length > 0 && { breadcrumb: { '@id': `${adresse}#pfad` } }),
-    },
-    ...(brotkrumen.length > 0
-      ? [
-          {
-            '@type': 'BreadcrumbList',
-            '@id': `${adresse}#pfad`,
-            itemListElement: [['Start', '/'], ...brotkrumen].map(([name, ziel], i) => ({
-              '@type': 'ListItem',
-              position: i + 1,
-              name,
-              item: new URL(pfad(ziel), Astro.site).href,
-            })),
-          },
-        ]
-      : []),
-    ...daten,
-  ],
+// Zusätzlich zu dem, was der Kern aus inhalt/betrieb.json nimmt.
+const betriebsdaten = {
+  image: betriebsbild,
+  priceRange: `ab CHF ${ab.preis}`,
+  currenciesAccepted: 'CHF',
+  areaServed: ['Villmergen', 'Freiamt', 'Wohlen AG', 'Bremgarten AG', 'Muri AG', 'Lenzburg'].map((name) => ({ '@type': 'Place', name })),
+  // So suchen viele: ohne Vornamen, mit und ohne Akzent.
+  alternateName: betrieb.kurznamen,
+  // Suchdienste und Assistenten lesen hier, wofür die Marke steht.
+  knowsAbout: betrieb.produktbegriffe,
+  logo: new URL(pfad('/apple-touch-icon.png'), Astro.site).href,
+  founder: { '@type': 'Person', name: betrieb.person },
+  // Ohne Strasse, gleich wie im Google-Unternehmensprofil, das die Adresse ausblendet (Entscheid 15.12.2026).
+  // Das Impressum nennt sie weiterhin.
+  address: {
+    '@type': 'PostalAddress',
+    postalCode: betrieb.plz,
+    addressLocality: betrieb.ort,
+    addressRegion: 'AG',
+    addressCountry: betrieb.land,
+  },
+  sameAs: [betrieb.instagram],
+  ...(katalog && { hasOfferCatalog: angebotskatalog(kreationen, Astro.site) }),
 };
 ---
 
 <!doctype html>
 <html lang="de-CH">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{seitentitel}</title>
-    <meta name="description" content={beschreibung} />
-    <meta name="robots" content={finden ? 'index, follow' : 'noindex, nofollow'} />
-    <link rel="canonical" href={adresse} />
-    <meta name="theme-color" content="#f6f3ec" />
-    <meta name="format-detection" content="telephone=no" />
-    <link rel="icon" href={pfad('/favicon.ico')} sizes="48x48" />
-    <link rel="icon" href={pfad('/favicon.png')} type="image/png" sizes="96x96" />
-    <link rel="icon" href={pfad('/favicon-192.png')} type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href={pfad('/apple-touch-icon.png')} />
+    <Kopfdaten
+      titel={seitentitel}
+      titelFertig
+      {beschreibung}
+      {intern}
+      {vorschaubild}
+      vorschauText={tauglich ? bildAlt : standardAlt}
+      farbe={farbtoken(tokens).paper}
+      schriften={[schriftTitel, schriftText, ...(start ? [schriftHand] : [])]}
+      {brotkrumen}
+      {betriebsdaten}
+      websitedaten={{ alternateName: betrieb.kurznamen }}
+      seitendaten={{ mainEntity: hauptinhalt && { '@id': hauptinhalt } }}
+      {daten}
+    />
     <link rel="manifest" href={pfad('/manifest.webmanifest')} />
     <link rel="alternate" type="text/plain" href={pfad('/llms.txt')} title="llms.txt" />
     {markdown && <link rel="alternate" type="text/markdown" href={pfad(markdown)} />}
-    <link rel="preload" href={schriftTitel} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={schriftText} as="font" type="font/woff2" crossorigin />
-    {start && <link rel="preload" href={schriftHand} as="font" type="font/woff2" crossorigin />}
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={betrieb.name} />
-    <meta property="og:locale" content="de_CH" />
-    <meta property="og:url" content={adresse} />
-    <meta property="og:title" content={seitentitel} />
-    <meta property="og:description" content={beschreibung} />
-    <meta property="og:image" content={vorschau} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={tauglich ? bildAlt : standardAlt} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={seitentitel} />
-    <meta name="twitter:description" content={beschreibung} />
-    <meta name="twitter:image" content={vorschau} />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
     <script is:inline set:html={schalter} />
   </head>
   <body data-anlass={anlass}>

@@ -5,7 +5,7 @@ import { getCollection, getEntry } from 'astro:content';
 import Seite from '../layouts/Seite.astro';
 import Titelblatt from '../components/Titelblatt.astro';
 import Klappfragen from '../components/Klappfragen.astro';
-import { pfad } from '../inhalt/pfad.js';
+import { pfad } from '../../kern/pfad.js';
 import { preiszeile, richtpreis, fragenZuPreisen, sortiert } from '../inhalt/preis.js';
 
 const s = (await getEntry('seiten', 'preise')).data;

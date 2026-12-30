@@ -12,27 +12,29 @@
     "preview": "astro preview",
     "markenbilder": "node werkzeuge/markenbilder.mjs",
     "pruefen:html": "html-validate \"dist/**/*.html\"",
-    "pruefen:abhaengigkeiten": "node pruefungen/abhaengigkeiten.mjs",
-    "pruefen:gate": "node pruefungen/gate.mjs",
-    "pruefen:kontrast": "node pruefungen/kontrast.mjs",
-    "pruefen:vermerke": "node pruefungen/vermerke.mjs",
-    "pruefen:browser": "node pruefungen/browser.mjs",
-    "pruefen:ladezeit": "node pruefungen/ladezeit.mjs",
-    "pruefen": "npm run build && npm run pruefen:html && npm run pruefen:gate && npm run pruefen:umstellung && npm run pruefen:sendezeit && npm run pruefen:anfrage && npm run pruefen:kontrast && npm run pruefen:vermerke && npm run pruefen:browser && npm run pruefen:ladezeit",
-    "pruefen:umstellung": "node pruefungen/umstellung.mjs",
+    "pruefen:abhaengigkeiten": "node kern/pruefungen/abhaengigkeiten.mjs",
+    "pruefen:gate": "node kern/pruefungen/gate.mjs",
+    "pruefen:kontrast": "node kern/pruefungen/kontrast.mjs",
+    "pruefen:vermerke": "node kern/pruefungen/vermerke.mjs",
+    "pruefen:browser": "node kern/pruefungen/browser.mjs",
+    "pruefen:ladezeit": "node kern/pruefungen/ladezeit.mjs",
+    "pruefen": "npm run pruefen:kern && npm run build && npm run pruefen:html && npm run pruefen:gate && npm run pruefen:umstellung && npm run --if-present pruefen:eigene && npm run pruefen:kontrast && npm run pruefen:vermerke && npm run pruefen:browser && npm run pruefen:ladezeit",
+    "pruefen:umstellung": "node kern/pruefungen/umstellung.mjs",
+    "pruefen:eigene": "npm run pruefen:sendezeit && npm run pruefen:anfrage",
     "pruefen:sendezeit": "node pruefungen/sendezeit.mjs",
-    "pruefen:anfrage": "node pruefungen/anfrage-funktion.mjs"
+    "pruefen:anfrage": "node pruefungen/anfrage-funktion.mjs",
+    "pruefen:kern": "node kern/pruefungen/kern.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.4",
-    "astro": "7.4.11",
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.4.13",
     "sharp": "0.35.5"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
-    "html-validate": "11.21.1",
+    "@axe-core/playwright": "4.14.1",
+    "html-validate": "11.23.0",
     "lighthouse": "13.6.0",
-    "playwright-core": "1.65.0"
+    "playwright-core": "1.65.1"
   },
   "overrides": {
     "domutils": "4.1.2"

@@ -1,5 +1,5 @@
 import { betrieb } from '../inhalt/betrieb.js';
-import { pfad } from '../inhalt/pfad.js';
+import { pfad } from '../../kern/pfad.js';
 
 // Kleines Web-App-Manifest: Name, Farben und Zeichen, wenn jemand die Seite auf den Startbildschirm legt.
 // Keine Offline-Fassung und kein Service Worker, die Seite bleibt eine Website.

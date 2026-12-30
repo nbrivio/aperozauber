@@ -20,14 +20,14 @@ Alles, was sich ändert, liegt unter `inhalt/`, getrennt vom Code. Eine Änderun
 
 | Datei | Inhalt |
 | --- | --- |
-| `inhalt/hinweis.json` | Band für Ferien und Fristen: `text`, `von`, `bis` (Datum als JJJJ-MM-TT). Ausserhalb des Zeitraums verschwindet es von selbst. Kurz halten: auf dem Handy haben zwei Zeilen Platz |
+| `inhalt/hinweis.json` | Band für Ferien und Fristen: `text`, `von`, `bis` (Datum als JJJJ-MM-TT). Ausserhalb des Zeitraums verschwindet es von selbst. Höchstens 88 Zeichen: auf dem Handy haben zwei Zeilen Platz. Freiwillig `ziel`: eine interne Seite, auf die das Band verweist |
 | `inhalt/kreationen/` | Je Kreation und Beilage eine Datei: Name, Notiz, Grössen, Preise, Allergene, Bild, Alt-Text, darunter die Beschreibung. Karten und Anfrage lesen beide hier |
 | `inhalt/texte/` | Texte der Startseite, je Kapitel eine Datei. Ein Teil zwischen Sternen im Titel erscheint in Handschrift |
 | `inhalt/stimmen.json`, `inhalt/firmen.json` | Kundenstimmen und Firmenlogos, nur mit Einverständnis |
 | `inhalt/recht/` | Impressum, AGB, Qualität & Hygiene, Datenschutz, je eine Datei, im Wortlaut |
 | `inhalt/seiten/` | Unterseiten Über mich, Gut zu wissen und Firmenapéro, mit Titel und Beschreibung für Suchmaschinen |
 | `inhalt/anlaesse/` | Je Anlass eine Datei: Titel, Beschreibung für Suchmaschinen, passende Kreationen, Fragen, darunter der Text. Eine neue Datei ergibt eine neue Seite |
-| `inhalt/betrieb.json` | Name, Ort und Kontakt. Fuss und strukturierte Daten lesen hier |
+| `inhalt/betrieb.json` | Name, Kurzbeschrieb, Ort und Kontakt. Fuss und strukturierte Daten lesen hier |
 
 Beispiel für einen Ferienhinweis:
 
@@ -53,7 +53,9 @@ src/components/kapitel/ Je Kapitel der Startseite eine Datei
 src/skripte/            Schalter, Bewegung der Startseite, Bestellfenster
 src/pages/              Seiten
 src/inhalt/             Einlesen und Prüfen der Inhalte
-pruefungen/             Prüfungen vor jeder Veröffentlichung
+projekt.mjs             Was diese Website von einer anderen unterscheidet: Adresse, Seiten, Weiterleitungen, Messung
+kern/                   Gemeinsame Basis aller Websites, hier nie von Hand ändern
+pruefungen/             Farbpaare, Ausnahmen und die Prüfungen nur für diese Website
 werkzeuge/              Hilfen, die nur bei Bedarf laufen
 docs/                   Entscheide und offene Punkte
 ```
@@ -82,20 +84,27 @@ Die Seite `/grundlagen/` zeigt Farben, Schriften und Bausteine zur Abnahme. Sie 
 
 `/angebot`, `/uebermich`, `/info` und `/impressum` sind dieselben Adressen wie auf der bisherigen Seite.
 
+## Gemeinsame Basis
+
+`kern/` ist eine Kopie aus dem gemeinsamen Repository der Websites, mit Fassung und Prüfsummen in `kern/stand.json`. Eine Änderung am Kern geschieht dort und kommt von dort hierher, `pruefen:kern` meldet jede Änderung von Hand. Was nur diese Website braucht, steht in `projekt.mjs`, `astro.config.mjs` und `pruefungen/eigene.mjs`.
+
 ## Prüfungen
 
 | Befehl | Prüft |
 | --- | --- |
+| `pruefen:kern` | Der Kern ist unverändert |
 | `pruefen:html` | Gültiges HTML |
 | `pruefen:gate` | Kopfangaben, eine `h1`, Überschriftenfolge, Alt-Texte, Bildmasse, tote Verweise, Schreibweise, strukturierte Daten, Sitemap mit Änderungsdatum, jede Themenseite von der Startseite aus verlinkt |
+| `pruefen:umstellung` | Bisherige Adressen kommen an, Canonical, Sitemap und robots.txt zeigen auf die richtige Adresse |
+| `pruefen:eigene` | Sendezeit der Bestätigung und Logik der Anfrage-Funktion |
 | `pruefen:kontrast` | Farbpaare aus `pruefungen/kontrast.json` gegen ihre Schwelle |
 | `pruefen:vermerke` | Dateien, gebaute Seite und Commit-Texte auf Werkzeug-Vermerke |
 | `pruefen:browser` | Fünf Bildschirmbreiten in Chrome: kein Überlauf, keine Fehler, keine Abrufe nach aussen, WCAG 2.2 AA, Tastatur und Fokus. Dazu das Bestellfenster und jede Seite ohne JavaScript |
-| `pruefen:ladezeit` | Startseite wie auf einem mittleren Handy: grösstes Element unter 2,5 s, Layoutsprung unter 0,1, Gewicht unter 1 MB |
+| `pruefen:ladezeit` | Startseite, eine Themenseite und eine Kreation wie auf einem mittleren Handy: grösstes Element unter 2,5 s, Layoutsprung unter 0,1, Gewicht unter 1 MB |
 
 ## Veröffentlichung
 
-Jeder Push auf `main` baut, prüft und veröffentlicht (`.github/workflows/seite.yml`). Schlägt eine Prüfung fehl, bleibt die bisherige Fassung online. Ein täglicher Neubau hält das Hinweisband aktuell.
+Jeder Push auf `main` baut, prüft und veröffentlicht (`.github/workflows/seite.yml`). Schlägt eine Prüfung fehl, bleibt die bisherige Fassung online. Ein täglicher Neubau hält das Hinweisband aktuell. Scheitert er, eröffnet er eine Meldung unter «Issues» und schliesst sie, sobald er wieder läuft.
 
 Einmalig in den Einstellungen des Repositorys:
 
@@ -107,7 +116,7 @@ Vier Variablen (Settings, Variables, Actions) steuern Adresse und Versand. Ohne 
 
 | Variable | Testadresse (Voreinstellung) | Nach dem Umzug |
 | --- | --- | --- |
-| `SITE_ADRESSE` | `https://<konto>.github.io` | `https://aperozauber.ch` |
+| `SITE_ADRESSE` | `https://<konto>.github.io` | `https://www.aperozauber.ch` (gilt in der Stufe `live` ohnehin, aus `projekt.mjs`) |
 | `SITE_PFAD` | `/aperozauber` | `/` |
 | `SITE_STUFE` | `test` | `live` |
 | `SITE_ANFRAGE_ZIEL` | leer: die Anfrage öffnet das Mailprogramm | Adresse, die Anfragen entgegennimmt |

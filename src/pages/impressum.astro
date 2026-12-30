@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Seite from '../layouts/Seite.astro';
 import Titelblatt from '../components/Titelblatt.astro';
-import { istLive } from '../inhalt/stufe.js';
+import { istLive } from '../../kern/stufe.js';
 
 const abschnitte = await Promise.all(
   (await getCollection('recht')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge).map(async (a) => ({ id: a.id, a: a.data, Content: (await render(a)).Content })),

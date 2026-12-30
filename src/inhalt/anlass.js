@@ -1,5 +1,5 @@
 // Hilfen für Themenseiten, gemeinsam für die Seite selbst und llms.txt.
-import { heute } from './hinweis.js';
+import { heute } from '../../kern/hinweis.js';
 
 /** Tiefster Plattenpreis unter den passenden Kreationen, etwa «CHF 70». Beilagen zählen nicht. */
 export function abPreis(anlass, alleKreationen) {

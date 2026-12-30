@@ -5,7 +5,7 @@ import Seite from '../layouts/Seite.astro';
 import Titelblatt from '../components/Titelblatt.astro';
 import Galerie from '../components/Galerie.astro';
 import { betrieb } from '../inhalt/betrieb.js';
-import { pfad } from '../inhalt/pfad.js';
+import { pfad } from '../../kern/pfad.js';
 
 const seite = await getEntry('seiten', 'uebermich');
 const { Content } = await render(seite);
@@ -14,7 +14,7 @@ const krumen = [['Über mich', '/uebermich/']];
 const person = {
   '@type': 'Person',
   '@id': `${new URL(pfad('/uebermich/'), Astro.site).href}#sibylle`,
-  name: betrieb.inhaberin,
+  name: betrieb.person,
   jobTitle: 'Inhaberin',
   worksFor: { '@id': `${new URL(pfad('/'), Astro.site).href}#betrieb` },
 };

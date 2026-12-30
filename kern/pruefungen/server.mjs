@@ -1,7 +1,7 @@
 // Liefert den gebauten Ordner lokal aus, unter demselben Unterpfad wie auf der Zieladresse.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const arten = {
@@ -15,13 +15,14 @@ const arten = {
   '.avif': 'image/avif',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
-  '.ico': 'image/x-icon',
-  '.webmanifest': 'application/manifest+json',
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
+  '.ico': 'image/x-icon',
+  '.webmanifest': 'application/manifest+json',
 };
 
-export const unterpfad = (process.env.SITE_PFAD ?? '/').replace(/\/$/, '');
+// Auf der richtigen Adresse gibt es keinen Unterpfad, gleich wie in kern/astro.mjs.
+export const unterpfad = process.env.SITE_STUFE === 'live' ? '' : (process.env.SITE_PFAD ?? '/').replace(/\/$/, '');
 
 export async function starteServer(ordner = 'dist') {
   const wurzel = resolve(ordner);
@@ -30,7 +31,7 @@ export async function starteServer(ordner = 'dist') {
     const innen = pfad.startsWith(unterpfad) ? pfad.slice(unterpfad.length) : null;
     let datei = innen === null ? null : join(wurzel, normalize(innen));
     try {
-      if (!datei || !datei.startsWith(wurzel)) throw new Error('ausserhalb');
+      if (!datei || !(datei === wurzel || datei.startsWith(wurzel + sep))) throw new Error('ausserhalb');
       if ((await stat(datei)).isDirectory()) datei = join(datei, 'index.html');
       const art = arten[extname(datei)] ?? 'application/octet-stream';
       const inhalt = await readFile(datei);

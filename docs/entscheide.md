@@ -152,7 +152,7 @@ Umsetzung eines Audits zur Lesbarkeit für KI-Assistenten und Suche. Kein neuer 
 - **`/preise/`:** alle Platten je Grösse, die Beilagen und die Fragen zu Abholung, Lieferung, Bezahlung und Absage, wörtlich aus `inhalt/seiten/info.md`. Nicht in der Hauptnavigation, verlinkt im Fuss («Alle Preise») und auf `/angebot/`.
 - **Strukturierte Daten:** Jede Kreationsseite nennt je Grösse ein eigenes Angebot mit Preis statt einer Spanne. Startseite, `/angebot/` und `/preise/` tragen im Betrieb den ganzen Angebotskatalog.
 - **Markdown-Fassungen:** `/angebot.md`, `/preise.md`, `/firmenapero.md` und `/info.md`, beim Bau erzeugt. Die HTML-Seiten verweisen im Kopf darauf, jede Seite zusätzlich auf `/llms.txt`.
-- **robots.txt:** Auf der richtigen Adresse sind Suchdienste und Assistenten zusätzlich namentlich willkommen (Liste in `src/inhalt/crawler.js`). Die Testadresse bleibt gesperrt. Die Vermerk-Prüfung lässt genau diese offiziellen Kennungen zu.
+- **robots.txt:** Auf der richtigen Adresse sind Suchdienste und Assistenten zusätzlich namentlich willkommen (Liste in `kern/crawler.js`). Die Testadresse bleibt gesperrt. Die Vermerk-Prüfung lässt genau diese offiziellen Kennungen zu.
 - **Bewusst nicht:** Ein Formular als aufrufbares Werkzeug für Assistenten lohnt sich erst, wenn die Anfrage serverseitig entgegengenommen wird.
 
 ## Search-Console-Analyse (15.12.2026)
@@ -177,3 +177,9 @@ Umsetzung der Massnahmen, die innerhalb von GitHub Pages möglich sind. Der Umzu
 - **E4 Bewertungen:** keine eigenen Bewertungen. `review` und `aggregateRating` bleiben weg.
 - **E5 Neue Seiten:** `/apero/villmergen/`, `/apero/hochzeitsapero/`, `/apero/apero-riche/`.
 - **E6 Versand:** Chutney und Feigensenf gibt es nur zum Abholen.
+
+## Gemeinsame Basis (31.12.2026)
+
+- **Kern:** Bau, Kopfangaben, Sitemap, Weiterleitungen und die allgemeinen Prüfungen kommen aus der gemeinsamen Basis der Websites (`kern/`, Fassung in `kern/stand.json`). Texte, Gestaltung, Bestellfenster und Anfrage-Funktion bleiben hier.
+- **Entwürfe:** Der Kern hält einen Entwurf auf der richtigen Adresse nur zurück. Hier bricht der Bau weiterhin ab (`src/inhalt/freigabe.js`), damit Preise und Rechtstexte nie halb online gehen.
+- **Trockenlauf:** Der eigene Job entfällt, weil die Seite live ist und der Hauptlauf dieselben Einstellungen prüft.

@@ -3,7 +3,7 @@
 import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import { firmen } from '../inhalt/stimmen.js';
-import { istLive } from '../inhalt/stufe.js';
+import { istLive } from '../../kern/stufe.js';
 
 const t = (await getEntry('texte', 'stimmen')).data;
 const zeige = firmen.length > 0 || !istLive;

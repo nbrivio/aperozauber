@@ -1,7 +1,7 @@
 ---
 // Auf der Startseite stehen nur die Verweise. Der Wortlaut steht einmal, auf der Seite Impressum.
 import { getCollection, getEntry } from 'astro:content';
-import { pfad } from '../../inhalt/pfad.js';
+import { pfad } from '../../../kern/pfad.js';
 
 const t = (await getEntry('texte', 'rechtliches')).data;
 const abschnitte = (await getCollection('recht')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
