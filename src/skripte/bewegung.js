@@ -58,7 +58,10 @@ function bewegung() {
     buehne.style.setProperty('--nah', weich(begrenzt((p - 0.35) / 0.65)).toFixed(4));
     claim.style.opacity = begrenzt((p - 0.5) / 0.12).toFixed(3);
     kopf.style.setProperty('--t', weich(begrenzt(p / 0.16)).toFixed(3));
-    blase.classList.toggle('an', p > 0.08);
+    // Auf dem Telefon läge die Blase auf dem Titel und auf den Legenden im Stapel. Dort wartet sie, der Knopf im Kopf bleibt da.
+    const lage = stapel.getBoundingClientRect();
+    const frei = vw >= 700 || (buehne.getBoundingClientRect().bottom < vh * 0.6 && (lage.top > vh * 0.4 || lage.bottom < vh * 0.6));
+    blase.classList.toggle('an', p > 0.08 && frei);
     // Mit Hinweisband ist das Fenster im Querformat eine Spur kleiner, wie --enger im Stil.
     const enger = vw >= vh ? (band?.offsetHeight ?? 0) / 4 : 0;
     const radius = 0.17 * Math.min(vw, vh) - enger + auf * 1.5 * Math.max(vw, vh);

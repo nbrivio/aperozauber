@@ -55,9 +55,17 @@
     content: '';
     position: absolute;
     inset: 0;
-    /* Die Abdunkelung trägt den Titel: Er steht auch über hellem Käse lesbar. */
-    background: linear-gradient(180deg, rgb(20 28 23 / 0.3), transparent 28%, rgb(20 28 23 / 0.28) 46%, rgb(20 28 23 / 0.78));
+    /* Die Abdunkelung trägt den Titel: Er steht auch über hellem Käse und weissen Blüten lesbar. */
+    background: linear-gradient(180deg, rgb(20 28 23 / 0.3), transparent 26%, rgb(20 28 23 / 0.34) 46%, rgb(20 28 23 / 0.8));
     opacity: var(--auf, 0);
+  }
+  /* Auf breiten Bildschirmen steht der Titel höher im Bild, dort trägt zusätzlich die linke Seite. */
+  @media (min-width: 900px) {
+    .fenster::after {
+      background:
+        linear-gradient(90deg, rgb(20 28 23 / 0.34), rgb(20 28 23 / 0.26) 55%, transparent 88%),
+        linear-gradient(180deg, rgb(20 28 23 / 0.3), rgb(20 28 23 / 0.06) 20%, rgb(20 28 23 / 0.38) 42%, rgb(20 28 23 / 0.8));
+    }
   }
   .auftakt {
     position: absolute;
@@ -114,7 +122,8 @@
     width: 44px;
     height: 66px;
     overflow: visible;
-    animation: wippen 1.8s ease-in-out 1.6s infinite;
+    /* Zweimal, dann Ruhe: Bewegung über fünf Sekunden müsste sich anhalten lassen. */
+    animation: wippen 1.8s ease-in-out 1.6s 2;
   }
   .zeig path {
     fill: none;

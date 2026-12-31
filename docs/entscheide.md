@@ -183,3 +183,12 @@ Umsetzung der Massnahmen, die innerhalb von GitHub Pages möglich sind. Der Umzu
 - **Kern:** Bau, Kopfangaben, Sitemap, Weiterleitungen und die allgemeinen Prüfungen kommen aus der gemeinsamen Basis der Websites (`kern/`, Fassung in `kern/stand.json`). Texte, Gestaltung, Bestellfenster und Anfrage-Funktion bleiben hier.
 - **Entwürfe:** Der Kern hält einen Entwurf auf der richtigen Adresse nur zurück. Hier bricht der Bau weiterhin ab (`src/inhalt/freigabe.js`), damit Preise und Rechtstexte nie halb online gehen.
 - **Trockenlauf:** Der eigene Job entfällt, weil die Seite live ist und der Hauptlauf dieselben Einstellungen prüft.
+
+## Korrekturen aus der Prüfung Phase 6 (31.12.2026)
+
+- **Pfeil im Auftakt:** Er wippt zweimal und bleibt dann stehen, damit keine Bewegung ohne Ende läuft.
+- **Titel auf dem Startfoto:** Das Foto ist hinter dem Titel stärker abgedunkelt. Gemessen am gerenderten Bild erreicht der Titel überall mindestens 3:1.
+- **Blase:** Auf Bildschirmen unter 700 Pixeln erscheint sie erst nach dem Auftakt und pausiert im Bilderstapel, weil sie dort auf dem Text lag. Der Knopf im Kopf bleibt sichtbar.
+- **Hosting:** Die Website bleibt auf GitHub Pages. Nicolas nimmt das Restrisiko an, auch für die fehlenden Sicherheits-Kopfzeilen.
+- **Preise:** «ab» ist eine Reserve für aufwändige Anfragen. Es fällt keine Mehrwertsteuer an, eine UID gibt es nicht. Das Depot von CHF 50 gilt.
+- **Bilder und Stimmen:** Die Fotos stammen von Sibylle, die Google-Rezensionen und die Zustimmung der abgebildeten Personen sind bestätigt.
