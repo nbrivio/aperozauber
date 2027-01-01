@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { aufHauptadresse } from '../projekt.mjs';
 
 const arten = {
   '.html': 'text/html; charset=utf-8',
@@ -22,7 +23,7 @@ const arten = {
 };
 
 // Auf der richtigen Adresse gibt es keinen Unterpfad, gleich wie in kern/astro.mjs.
-export const unterpfad = process.env.SITE_STUFE === 'live' ? '' : (process.env.SITE_PFAD ?? '/').replace(/\/$/, '');
+export const unterpfad = aufHauptadresse ? '' : (process.env.SITE_PFAD ?? '/').replace(/\/$/, '');
 
 export async function starteServer(ordner = 'dist') {
   const wurzel = resolve(ordner);

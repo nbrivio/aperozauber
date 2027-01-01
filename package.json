@@ -27,16 +27,17 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
-    "astro": "7.5.3",
+    "astro": "7.5.4",
     "sharp": "0.35.6"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "html-validate": "11.29.0",
+    "html-validate": "11.30.0",
     "lighthouse": "13.9.1",
     "playwright-core": "1.66.1"
   },
   "overrides": {
-    "domutils": "4.1.2"
+    "domutils": "4.1.2",
+    "css-what": "8.1.0"
   }
 }

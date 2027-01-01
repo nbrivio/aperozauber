@@ -14,8 +14,10 @@ export const betrieb = z
     // Lage im Haus, etwa das Stockwerk.
     zusatz: z.string().nullish(),
     plz: z.string().nullable(),
-    ort: z.string().min(1),
+    // Ohne Ort, wenn eine Person auftritt und keine Postadresse nennen will. Dann fehlt sie auch in den strukturierten Daten.
+    ort: z.string().min(1).nullable(),
   })
+  .refine((b) => b.ort || !(b.strasse || b.plz), 'Strasse und Postleitzahl brauchen einen Ort.')
   .parse(roh);
 
 // Die Angaben der Vorlage enden auf .invalid. Damit geht keine Website live. Nur die Selbstprüfung der Basis darf das.
