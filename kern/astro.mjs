@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sitemap from '@astrojs/sitemap';
-import { projekt } from './projekt.mjs';
+import { aufHauptadresse, projekt } from './projekt.mjs';
 import { zurueckgehalten } from './freigabe.js';
 
 const stufe = process.env.SITE_STUFE || 'test';
@@ -13,8 +13,8 @@ if (zurueckgehalten.has('/')) throw new Error('Für «live» muss die Startseite
 
 // Auf der richtigen Adresse gelten immer die Hauptadresse aus projekt.mjs und kein Unterpfad.
 // So reicht für den Umzug eine einzige Variable: SITE_STUFE = live.
-const site = stufe === 'live' ? projekt.hauptadresse : process.env.SITE_ADRESSE || projekt.testadresse;
-const base = stufe === 'live' ? '/' : process.env.SITE_PFAD || '/';
+const site = aufHauptadresse ? projekt.hauptadresse : process.env.SITE_ADRESSE || projekt.testadresse;
+const base = aufHauptadresse ? '/' : process.env.SITE_PFAD || '/';
 const wurzel = base.replace(/\/$/, '');
 const { weiterleitungen } = projekt.umzug;
 const innen = (adresse) => decodeURI(new URL(adresse).pathname).slice(wurzel.length) || '/';
