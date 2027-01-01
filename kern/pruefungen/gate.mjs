@@ -127,6 +127,19 @@ for (const datei of seiten) {
   }
 }
 
+// Suche und Assistenten sollen erkennen, was es hier gibt: llms.txt und Produktbegriffe, die auch auf der Startseite stehen.
+if (!/^# \S.*\n\n> \S/.test(await readFile('dist/llms.txt', 'utf8').catch(() => ''))) b.melde('llms.txt', 'fehlt oder beginnt nicht mit Name und Kurzbeschrieb');
+if (!projekt.vorab) {
+  const html = await readFile('dist/index.html', 'utf8');
+  const sichtbar = zeichen(html.slice(html.indexOf('<body')).replace(/<(script|style|template)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ')).toLowerCase();
+  const eintraege = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(([, daten]) => {
+    try { return JSON.parse(daten)['@graph'] ?? []; } catch { return []; }
+  });
+  const begriffe = new Set(eintraege.flatMap((e) => [e.knowsAbout ?? [], e.keywords ?? []].flat()).filter((wort) => typeof wort === 'string'));
+  const belegt = [...begriffe].filter((wort) => sichtbar.includes(wort.toLowerCase()));
+  if (belegt.length < 2) b.melde('index.html', `Produktbegriffe in den strukturierten Daten: ${belegt.length} stehen auch auf der Startseite, nötig sind zwei (produktbegriffe in inhalt/betrieb.json)`);
+}
+
 // Titel der ersten und zweiten Ebene enden nicht mit einem Punkt.
 for (const datei of seiten) {
   const html = await readFile(datei, 'utf8');

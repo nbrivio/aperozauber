@@ -66,6 +66,7 @@ const graph = {
       email: betrieb.email,
       telephone: betrieb.telefon?.replaceAll(' ', ''),
       address: ohneLeere({ '@type': 'PostalAddress', streetAddress: betrieb.strasse, postalCode: betrieb.plz, addressLocality: betrieb.ort, addressCountry: 'CH' }),
+      knowsAbout: betrieb.produktbegriffe,
       ...betriebsdaten,
     }),
     { '@type': 'WebSite', '@id': `${anfang}#website`, url: anfang, name: betrieb.name, inLanguage: projekt.sprachen, publisher: { '@id': `${anfang}#betrieb` }, ...websitedaten },
