@@ -192,3 +192,4 @@ Umsetzung der Massnahmen, die innerhalb von GitHub Pages möglich sind. Der Umzu
 - **Hosting:** Die Website bleibt auf GitHub Pages. Nicolas nimmt das Restrisiko an, auch für die fehlenden Sicherheits-Kopfzeilen.
 - **Preise:** «ab» ist eine Reserve für aufwändige Anfragen. Es fällt keine Mehrwertsteuer an, eine UID gibt es nicht. Das Depot von CHF 50 gilt.
 - **Bilder und Stimmen:** Die Fotos stammen von Sibylle, die Google-Rezensionen und die Zustimmung der abgebildeten Personen sind bestätigt.
+- **Legende im Bilderstapel** (Nicolas, 2. Jan. 27): Die Legende liegt hinter den Bildern und wechselt mit dem Scrollen. Vorher stand weisse Schrift kurz auf dem aufsteigenden Foto. Auf flachen Schirmen sind die Bilder kleiner, damit die Legende darunter Platz hat.

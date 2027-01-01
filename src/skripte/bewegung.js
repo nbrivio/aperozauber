@@ -16,8 +16,10 @@ function bewegung() {
   const band = document.querySelector('.band');
   const satz = document.querySelector('[data-satz] .innen > .hand');
   const zeile = stapel.querySelector('.zeile');
-  const bilder = [...stapel.querySelectorAll('.karten img')];
-  const legenden = [...stapel.querySelectorAll('.legenden p')];
+  const karten = stapel.querySelector('.karten');
+  const bilder = [...karten.querySelectorAll('img')];
+  const legendenFeld = stapel.querySelector('.legenden');
+  const legenden = [...legendenFeld.querySelectorAll('p')];
   let offen = false;
   let aktiv = 0;
   // Je Bild ein Stück Scrollweg.
@@ -77,18 +79,29 @@ function bewegung() {
     zeile.style.setProperty('--x', `${(vw * 0.7 - q * (zeile.scrollWidth + vw * 0.2)).toFixed(1)}px`);
     // Der Takt richtet sich nach der Anzahl Bilder, damit auch das letzte ganz ankommt.
     const schritt = 0.75 / Math.max(1, bilder.length - 1);
+    // Die Legende liegt hinter den Bildern: Sie geht, während das nächste Bild über sie steigt, und die neue kommt, sobald es darüber ist.
+    const k = karten.getBoundingClientRect();
+    const l = legendenFeld.getBoundingClientRect();
+    const schraeg = k.width * 0.05;
+    const platz = Math.max(1, Math.min(l.height, l.bottom - k.bottom - schraeg));
     let oben = 0;
+    let da = 1;
     bilder.forEach((bild, i) => {
       if (i === 0) return;
       const t = weich(begrenzt((q - (0.12 + (i - 1) * schritt)) / (schritt * 0.8)));
       bild.style.setProperty('--q', t.toFixed(4));
-      if (t > 0.6) oben = i;
+      if (t === 0) return;
+      const weg = (1 - t) * 1.15 * vh;
+      const neu = begrenzt((l.bottom - (k.bottom + schraeg + weg)) / platz);
+      if (neu > 0) oben = i;
+      da = neu || 1 - begrenzt((l.bottom - (k.top - schraeg + weg)) / l.height);
     });
     if (oben !== aktiv) {
       legenden[aktiv].classList.remove('an');
       legenden[oben].classList.add('an');
       aktiv = oben;
     }
+    legendenFeld.style.setProperty('--da', da.toFixed(3));
   }
 
   const anstossen = () => {

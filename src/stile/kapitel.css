@@ -305,7 +305,8 @@
   .karten {
     position: relative;
     z-index: 2;
-    width: min(64vw, 360px);
+    /* Auf flachen Schirmen kleiner, damit die Legende darunter Platz hat. */
+    width: min(64vw, 360px, max(40vh, 70vh - 177px));
     aspect-ratio: 3 / 4;
     margin-top: -6vh;
   }
@@ -334,9 +335,10 @@
   .karten picture:nth-child(4n + 4) {
     --dreh: 2deg;
   }
+  /* Hinter den Bildern, vor der Zeile: So steht nie Schrift auf einem Foto. */
   .legenden {
     position: absolute;
-    z-index: 3;
+    z-index: 1;
     left: var(--rand);
     right: var(--rand);
     bottom: 5vh;
@@ -346,10 +348,9 @@
   .legenden p {
     grid-area: 1 / 1;
     opacity: 0;
-    transition: opacity 0.35s;
   }
   .legenden p.an {
-    opacity: 1;
+    opacity: var(--da, 1);
   }
   .legenden b {
     display: block;
