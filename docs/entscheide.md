@@ -193,3 +193,10 @@ Umsetzung der Massnahmen, die innerhalb von GitHub Pages möglich sind. Der Umzu
 - **Preise:** «ab» ist eine Reserve für aufwändige Anfragen. Es fällt keine Mehrwertsteuer an, eine UID gibt es nicht. Das Depot von CHF 50 gilt.
 - **Bilder und Stimmen:** Die Fotos stammen von Sibylle, die Google-Rezensionen und die Zustimmung der abgebildeten Personen sind bestätigt.
 - **Legende im Bilderstapel** (Nicolas, 2. Jan. 27): Die Legende liegt hinter den Bildern und wechselt mit dem Scrollen. Vorher stand weisse Schrift kurz auf dem aufsteigenden Foto. Auf flachen Schirmen sind die Bilder kleiner, damit die Legende darunter Platz hat.
+
+## Mängel aus dem Website OS (2.1.2027)
+
+- **Schriften am Auftakt verglichen:** Instrument Serif, Cormorant Garamond, Fraunces und Playfair Display standen in gleicher Grösse auf der Startseite, am Desktop und am Telefon. Nur mit Instrument Serif bleibt «Die Menschen drumherum» am Desktop auf einer Zeile. Cormorant wirkt auf dem Foto zu fein, Fraunces und Playfair brauchen am Telefon eine Zeile mehr und drängen den Namen im Kopf an den Knopf. Empfehlung: Instrument Serif bleibt.
+- **Depot:** steht neu in AGB Punkt 6, mit dem Betrag und der Rückzahlung wie auf der Info-Seite.
+- **Firmenapéro:** Die Kreationen stehen unter «Das steht auf eurem Tisch».
+- **Info-Seite:** Die Antwort zu den Zutaten ist um einen Satz kürzer.

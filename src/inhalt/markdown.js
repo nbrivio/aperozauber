@@ -112,7 +112,7 @@ export async function firmenaperoMarkdown(site) {
     '',
     ...s.punkte.map((p) => `- ${p.titel}: ${p.text}`),
     '',
-    '## Die Kreationen',
+    '## Das steht auf eurem Tisch',
     '',
     ...plattenTabelle(q),
     '',

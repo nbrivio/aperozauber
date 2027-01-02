@@ -45,6 +45,8 @@ Rechnungen sind innerhalb von 20 Tagen netto zahlbar.
 
 Lieferungen erfolgen zum vereinbarten Zeitpunkt und Ort.
 
+Für Platten und Holzkisten wird ein Depot von CHF 50 erhoben. Nach der Rückgabe wird es zurückerstattet.
+
 Die Kundschaft ist verpflichtet, die Lieferung bei Erhalt zu prüfen.
 
 Mit der Übergabe geht die Verantwortung für die sachgemässe Lagerung und den Verzehr der Produkte auf die Kundschaft über.
