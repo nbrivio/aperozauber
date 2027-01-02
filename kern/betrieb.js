@@ -16,6 +16,8 @@ export const betrieb = z
     plz: z.string().nullable(),
     // Ohne Ort, wenn eine Person auftritt und keine Postadresse nennen will. Dann fehlt sie auch in den strukturierten Daten.
     ort: z.string().min(1).nullable(),
+    // Wofür der Betrieb steht, in den Worten der Kundschaft. Kommt als knowsAbout in die strukturierten Daten.
+    produktbegriffe: z.array(z.string().min(3)).optional(),
   })
   .refine((b) => b.ort || !(b.strasse || b.plz), 'Strasse und Postleitzahl brauchen einen Ort.')
   .parse(roh);
