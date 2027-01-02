@@ -25,7 +25,6 @@ const anlaesse = (await getCollection('anlaesse'))
   .filter((a) => !a.data.ort && a.data.kreationen.includes(kreation.id))
   .sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
 const adresse = new URL(pfad(`/angebot/${kreation.id}/`), Astro.site).href;
-const anfang = new URL(pfad('/'), Astro.site).href;
 const text = kreation.body.trim();
 // Ohne eigene Beschreibung: Name, Herkunft und Text, gekürzt nur dann, wenn er zu lang ist.
 // Vorher fiel auch bei kurzen Texten das letzte Wort weg («… im.»).
@@ -43,7 +42,7 @@ const produkt = {
   name: k.name,
   description: text,
   category: k.art === 'kreation' ? 'Apéroplatte' : 'Beilage',
-  brand: { '@id': `${anfang}#betrieb` },
+  brand: { '@type': 'Brand', name: betrieb.name },
   ...(k.bild && { image: new URL(k.bild.src, Astro.site).href }),
   // Je Grösse ein Angebot mit eigenem Preis, aus derselben Datei wie die Tabelle unten.
   offers: angebote(kreation, Astro.site),
