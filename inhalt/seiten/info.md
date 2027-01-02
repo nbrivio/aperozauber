@@ -6,7 +6,7 @@ beschreibung: "Zutaten, Abholung in Villmergen, Lieferung, Depot, Bezahlung und 
 lead: "Alles beginnt mit einer Idee und Überzeugung. Mir liegt die Liebe zum Detail besonders am Herzen. Mein Anspruch ist, Lebensmittel von höchster Qualität zu verwenden und regionale Produkte zu bevorzugen."
 fragen:
   - frage: "Was für Zutaten werden verwendet?"
-    antwort: "Bei mir findest du nur handverlesene Produkte, sorgfältig ausgewählt unter anderem von lokalen Anbietern wie der Metzgerei, dem Käseladen nebenan und dem regionalen Markt. Die Herkunft jedes einzelnen Produkts ist mir wichtig. Auf Wunsch nenne ich dir gerne die jeweiligen Hersteller. Da ich bewusst auf feste Lieferanten verzichte, um die Vielfalt zu erhalten, kann mein Angebot variieren. So kann ich dir stets frische Produkte der Saison anbieten."
+    antwort: "Bei mir findest du nur handverlesene Produkte, sorgfältig ausgewählt unter anderem von lokalen Anbietern wie der Metzgerei, dem Käseladen nebenan und dem regionalen Markt. Auf Wunsch nenne ich dir gerne die jeweiligen Hersteller. Da ich bewusst auf feste Lieferanten verzichte, um die Vielfalt zu erhalten, kann mein Angebot variieren. So kann ich dir stets frische Produkte der Saison anbieten."
   - frage: "Sind die Platten immer gleich?"
     antwort: "Im Gegenteil, jede Platte wird individuell gestaltet."
   - frage: "Wie erfolgt die Abholung?"

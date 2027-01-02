@@ -4,7 +4,7 @@
 - [ ] Repository öffentlich oder privat. GitHub Pages aus einem privaten Repository braucht ein bezahltes Konto.
 - [ ] Domain: DNS bei Hostpoint umstellen (Phase 6).
 - [x] Zahlung: Twint, bar, Überweisung, Firmen auf Rechnung. Barzahlung ist möglich (Entscheid 13.11.2026).
-- [ ] Depot: Die Info-Seite nennt CHF 50 für Platten und Kisten, die AGB erwähnen kein Depot. Gilt es weiter?
+- [x] Depot: CHF 50 für Platten und Kisten gilt (Entscheid 31.12.2026) und steht in AGB Punkt 6.
 - [x] Geschenkboxen gibt es nicht. Sie sind aus den AGB gestrichen (Entscheid 13.11.2026).
 - [ ] Catering steht weiter in AGB Punkt 2. Gilt das?
 - [ ] Liefergebiet, Vorlaufzeit und Höchstzahl Aufträge pro Tag.
