@@ -3,6 +3,13 @@
 import { pfad } from '../../kern/pfad.js';
 import { sortiert } from './preis.js';
 
+// Frische Lebensmittel: Die AGB sehen keine Rückgabe vor (inhalt/recht/agb.md). Ändert sich das dort, muss es auch hier stehen.
+const keineRueckgabe = {
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: 'CH',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+};
+
 const verbindlich = 'Richtpreis, verbindlich mit der Bestätigung';
 
 /** Je Grösse ein Angebot mit eigenem Preis, bei Beilagen eines mit dem Stückpreis. */
@@ -17,6 +24,8 @@ export function angebote(kreation, site) {
     availability: 'https://schema.org/InStock',
     seller: { '@id': `${anfang}#betrieb` },
     itemOffered: { '@id': `${url}#produkt` },
+    hasMerchantReturnPolicy: keineRueckgabe,
+    // shippingDetails fehlt bewusst: Abholung, Lieferung wird je Ort offeriert. Ein fixer Versandpreis wäre falsch.
   };
   if (k.art === 'beilage') {
     return [{ ...gemeinsam, name: `${k.name} (pro ${k.einheit})`, price: k.stueckpreis }];
